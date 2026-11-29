@@ -48,3 +48,6 @@ pnpm-debug.log*
 # raw source assets (keep processed ones in public/)
 assets-raw/
 *.blend1
+
+# keys / certificates
+*.pem
