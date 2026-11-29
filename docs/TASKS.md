@@ -25,7 +25,7 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[!]` blocked (note why
 
 | Status / ID | Task | Depends on | Est (h) | Done when |
 | --- | --- | --- | --- | --- |
-| [~] T0.1 | Init Next.js 16, TypeScript strict, pnpm, Tailwind v4, ESLint, Prettier; deploy to Vercel | none | 3 | Preview and production URLs live |
+| [x] T0.1 | Init Next.js 16, TypeScript strict, pnpm, Tailwind v4, ESLint, Prettier; deploy to Vercel | none | 3 | Preview and production URLs live |
 | [ ] T0.2 | GitHub Actions: typecheck, lint, Vitest, Playwright scaffold | T0.1 | 3 | PR shows all checks green |
 | [ ] T0.3 | Design tokens (UI + 4 time-of-day palettes), fonts via `next/font`, type scale | T0.1 | 3 | Token page renders all colours and type sizes |
 | [ ] T0.4 | Content layer: Velite + Zod schemas for stops, stones, signs, projects, photos | T0.1 | 4 | Invalid content fails the build with a clear error |
@@ -136,4 +136,5 @@ T0.1 > T1.1 > T1.4 > T2.1 > T2.2 > T2.9 > T2.11 > stops (E3) > T7.1 > T7.2 > T8.
 | Date | Task | Commit | Notes |
 | --- | --- | --- | --- |
 | 2026-11-29 | Setup | (see git log) | Repo, docs, Claude Code config, MCP servers |
-| 2026-11-29 | T0.1 | (this commit) | Next.js 16.4.6 scaffold, Tailwind v4, ESLint, Prettier, Vitest smoke test, placeholder page. Still `[~]`: waiting on Vercel link + preview/production URLs |
+| 2026-11-29 | T0.1 | f804085, 392b446 | Next.js 16.4.6 scaffold, Tailwind v4, ESLint, Prettier, Vitest smoke test, placeholder page |
+| 2026-11-29 | T0.1 | (this commit) | Done. Production https://story-sigma-seven.vercel.app · preview https://story-hzuvgdhzi-vedant1703s-projects.vercel.app (PR #1). Added vercel.json framework pin after a STATIC_BUILD_NO_OUT_DIR failure |
