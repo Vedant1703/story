@@ -8,7 +8,17 @@ const eslintConfig = defineConfig([
   ...nextTs,
   // Last: turn off stylistic rules that Prettier owns.
   prettier,
-  globalIgnores([".next/**", "out/**", "build/**", "coverage/**", "next-env.d.ts"]),
+  globalIgnores([
+    ".next/**",
+    "out/**",
+    "build/**",
+    "coverage/**",
+    "next-env.d.ts",
+    // Playwright output (git-ignored, but ESLint does not read .gitignore)
+    "playwright-report/**",
+    "test-results/**",
+    "blob-report/**",
+  ]),
 ]);
 
 export default eslintConfig;

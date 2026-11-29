@@ -17,3 +17,6 @@ next-env.d.ts
 README.md
 .claude/
 .mcp.json
+playwright-report/
+test-results/
+blob-report/
