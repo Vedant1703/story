@@ -21,11 +21,11 @@ Claude Code.
 
 ```bash
 cd ~/Documents/story
-bash setup/install-claude-config.sh   # one time: installs .claude/ and .mcp.json from setup/
 claude
 ```
 
-On first start, approve the project MCP servers (`/mcp` shows their status):
+The Claude Code project config is committed in `.claude/` (settings, hooks, slash commands, agents) and
+`.mcp.json` (MCP servers). On first start, approve the project MCP servers (`/mcp` shows their status):
 
 | Server | Purpose |
 | --- | --- |
