@@ -1,10 +1,12 @@
 # The nine stops, bottom to top (SRS 3.2, copy drafts from docs/CONCEPT.md §4).
-# t, dwell and camera are placeholders, evenly spaced until the road exists:
-# real t values come in T1.1, camera framings in T2.11. timeOfDay is a first guess for T2.4.
+# Each stop sits on a road control point (`anchor` = a point id in route.yaml); the build works
+# out its road fraction t from that. Ignition is the start, stops 01-07 sit on hairpins 1-7, the
+# summit is the end. dwell and camera are placeholders (camera framings come in T2.11);
+# timeOfDay is a first guess for T2.4.
 
 - id: ignition
   index: 0
-  t: 0
+  anchor: start
   dwell: 0.06
   timeOfDay: dawn
   kicker: Stop 00 · Ignition
@@ -16,7 +18,7 @@
 
 - id: learner
   index: 1
-  t: 0.125
+  anchor: hairpin-1
   dwell: 0.06
   timeOfDay: dawn
   kicker: Stop 01 · Learner's road
@@ -29,7 +31,7 @@
 
 - id: town
   index: 2
-  t: 0.25
+  anchor: hairpin-2
   dwell: 0.06
   timeOfDay: dawn
   kicker: Stop 02 · The town
@@ -39,7 +41,7 @@
 
 - id: checkpoint
   index: 3
-  t: 0.375
+  anchor: hairpin-3
   dwell: 0.06
   timeOfDay: noon
   kicker: Stop 03 · Checkpoint
@@ -50,7 +52,7 @@
 
 - id: crossroads
   index: 4
-  t: 0.5
+  anchor: hairpin-4
   dwell: 0.06
   timeOfDay: noon
   kicker: Stop 04 · Crossroads
@@ -61,7 +63,7 @@
 
 - id: dhaba
   index: 5
-  t: 0.625
+  anchor: hairpin-5
   dwell: 0.06
   timeOfDay: noon
   kicker: Stop 05 · The dhaba
@@ -75,7 +77,7 @@
 
 - id: toll
   index: 6
-  t: 0.75
+  anchor: hairpin-6
   dwell: 0.06
   timeOfDay: golden
   kicker: Stop 06 · Toll plaza
@@ -86,7 +88,7 @@
 
 - id: rally
   index: 7
-  t: 0.875
+  anchor: hairpin-7
   dwell: 0.06
   timeOfDay: golden
   kicker: Stop 07 · Rally stage
@@ -97,7 +99,7 @@
 
 - id: summit
   index: 8
-  t: 1
+  anchor: summit
   dwell: 0.06
   timeOfDay: night
   kicker: Stop 08 · Summit camp

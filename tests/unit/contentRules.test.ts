@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import { checkContent, findPlaceholders, STOP_IDS, type ContentSet } from "@/src/lib/contentRules";
 
 const validSet = (): ContentSet => ({
-  stops: STOP_IDS.map((id, index) => ({ id, index, t: index / 8 })),
+  route: { points: Array.from({ length: 10 }, (_, i) => ({ id: `p${i}` })) },
+  stops: STOP_IDS.map((id, index) => ({ id, index, anchor: index === 8 ? "p9" : `p${index}` })),
   stones: Array.from({ length: 7 }, (_, i) => ({ id: `stone-${i}` })),
   signs: [{ id: "sign-a" }],
   photos: [{ id: "photo-a", stopId: "summit" }],
@@ -28,12 +29,37 @@ describe("checkContent", () => {
     expect(checkContent(c).some((p) => p.includes("out of sequence"))).toBe(true);
   });
 
-  it("requires t to increase along the road", () => {
+  it("requires anchors to follow the road", () => {
     const c = validSet();
-    c.stops[5] = { ...c.stops[5]!, t: 0.1 };
+    c.stops[5] = { ...c.stops[5]!, anchor: "p1" };
     expect(checkContent(c)).toContain(
-      "stops.yaml › dhaba: t 0.1 must be greater than crossroads's t 0.5 (stops follow the road)",
+      'stops.yaml › dhaba: anchor "p1" must come after crossroads\'s anchor "p4" in route.yaml (stops follow the road)',
     );
+  });
+
+  it("rejects an anchor that is not a route point", () => {
+    const c = validSet();
+    c.stops[2] = { ...c.stops[2]!, anchor: "nowhere" };
+    expect(checkContent(c)).toContain(
+      'stops.yaml › town: anchor "nowhere" is not a point id in route.yaml',
+    );
+  });
+
+  it("pins ignition to the first route point and summit to the last", () => {
+    const c = validSet();
+    // New points before and after the road: ignition (p0) and summit (p9) are no longer the ends.
+    c.route.points.unshift({ id: "p-1" });
+    c.route.points.push({ id: "p10" });
+    const problems = checkContent(c);
+    expect(problems).toHaveLength(2);
+    expect(problems).toContain('stops.yaml › summit: anchor must be the last route point "p10"');
+    expect(problems).toContain('stops.yaml › ignition: anchor must be the first route point "p-1"');
+  });
+
+  it("rejects duplicate route point ids", () => {
+    const c = validSet();
+    c.route.points[3] = { id: "p2" };
+    expect(checkContent(c)).toContain('route.yaml: duplicate id "p2"');
   });
 
   it("rejects duplicate ids", () => {

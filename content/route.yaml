@@ -1,0 +1,31 @@
+# Road control points (SRS 4.1-4.2): 1 unit = 1 m, y is up. The road climbs one face of the
+# mountain (valley toward +z) in 8 switchbacks; the curve is a centripetal Catmull-Rom through these
+# points in order. PLACEHOLDER layout from a simple generator: tune it against the terrain in T2.2/T2.3.
+# Stops anchor to points by id (stops.yaml › anchor), so reshaping the road keeps stops on their bends.
+points:
+  - { id: start, at: [-330, 0, 420] }
+  - { id: hairpin-1-in, at: [300, 45, 420] }
+  - { id: hairpin-1, at: [342, 50, 380] }
+  - { id: hairpin-1-out, at: [278, 55, 340] }
+  - { id: hairpin-2-in, at: [-278, 95, 340] }
+  - { id: hairpin-2, at: [-320, 100, 300] }
+  - { id: hairpin-2-out, at: [-256, 105, 260] }
+  - { id: hairpin-3-in, at: [256, 145, 260] }
+  - { id: hairpin-3, at: [298, 150, 220] }
+  - { id: hairpin-3-out, at: [234, 155, 180] }
+  - { id: hairpin-4-in, at: [-234, 195, 180] }
+  - { id: hairpin-4, at: [-276, 200, 140] }
+  - { id: hairpin-4-out, at: [-212, 205, 100] }
+  - { id: hairpin-5-in, at: [212, 245, 100] }
+  - { id: hairpin-5, at: [254, 250, 60] }
+  - { id: hairpin-5-out, at: [190, 255, 20] }
+  - { id: hairpin-6-in, at: [-190, 295, 20] }
+  - { id: hairpin-6, at: [-232, 300, -20] }
+  - { id: hairpin-6-out, at: [-168, 305, -60] }
+  - { id: hairpin-7-in, at: [168, 345, -60] }
+  - { id: hairpin-7, at: [210, 350, -100] }
+  - { id: hairpin-7-out, at: [146, 355, -140] }
+  - { id: hairpin-8-in, at: [-146, 395, -140] }
+  - { id: hairpin-8, at: [-188, 400, -180] }
+  - { id: hairpin-8-out, at: [-124, 405, -220] }
+  - { id: summit, at: [30.8, 450, -250] }
