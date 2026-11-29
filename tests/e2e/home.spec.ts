@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { site } from "../../content/site";
+import { site } from "#content";
 
 test("home page renders the placeholder without console errors", async ({ page }) => {
   const errors: string[] = [];

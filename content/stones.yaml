@@ -1,0 +1,51 @@
+# Milestone stones (FR-P1, drafts from docs/CONCEPT.md §5). 7-12 required.
+# t and side are placeholders until T4.1 places them on the road.
+
+- id: tabla
+  t: 0.08
+  side: left
+  label: TABLA
+  distance: 16 BEATS
+  story: Teental has 16 beats; a rate limiter is also just a very strict rhythm.
+
+- id: dance-floor
+  t: 0.2
+  side: right
+  label: DANCE FLOOR
+  distance: 0 KM
+  story: "Dance club taught me what no linter does: timing is everything."
+
+- id: peaks
+  t: 0.32
+  side: left
+  label: PEAKS VISITED
+  distance: TODO(content)
+  story: TODO(content)
+
+- id: shutter
+  t: 0.44
+  side: right
+  label: SHUTTER COUNT
+  distance: TODO(content)
+  story: TODO(content)
+
+- id: students
+  t: 0.56
+  side: left
+  label: AXIOS
+  distance: 180+ STUDENTS
+  story: I mentor MERN at Axios, the technical club — 5 classes a month, 180+ students.
+
+- id: top-percent
+  t: 0.82
+  side: right
+  label: LEETCODE
+  distance: TOP 6.04%
+  story: LeetCode Knight badge, top 6.04% globally, peak contest rating 1858.
+
+- id: dream-drive
+  t: 0.94
+  side: left
+  label: DREAM DRIVE
+  distance: TODO(content)
+  story: TODO(content)

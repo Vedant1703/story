@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { site } from "@/content/site";
+import { site } from "#content";
 import "@/src/styles/globals.css";
 
 export const metadata: Metadata = {
