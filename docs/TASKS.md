@@ -26,7 +26,7 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[!]` blocked (note why
 | Status / ID | Task | Depends on | Est (h) | Done when |
 | --- | --- | --- | --- | --- |
 | [x] T0.1 | Init Next.js 16, TypeScript strict, pnpm, Tailwind v4, ESLint, Prettier; deploy to Vercel | none | 3 | Preview and production URLs live |
-| [ ] T0.2 | GitHub Actions: typecheck, lint, Vitest, Playwright scaffold | T0.1 | 3 | PR shows all checks green |
+| [~] T0.2 | GitHub Actions: typecheck, lint, Vitest, Playwright scaffold | T0.1 | 3 | PR shows all checks green |
 | [ ] T0.3 | Design tokens (UI + 4 time-of-day palettes), fonts via `next/font`, type scale | T0.1 | 3 | Token page renders all colours and type sizes |
 | [ ] T0.4 | Content layer: Velite + Zod schemas for stops, stones, signs, projects, photos | T0.1 | 4 | Invalid content fails the build with a clear error |
 | [ ] T0.5 | Shared UI: Header, Footer, Button, Card, Postcard shell | T0.3 | 4 | Components keyboard-accessible, axe clean |
