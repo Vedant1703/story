@@ -1,0 +1,50 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# next.js / build
+.next/
+out/
+build/
+dist/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+
+# velite output
+.velite/
+
+# testing
+coverage/
+playwright-report/
+test-results/
+blob-report/
+.lighthouseci/
+
+# env (keep .env.example)
+.env
+.env.*
+!.env.example
+
+# claude code (personal, not shared)
+.claude/settings.local.json
+CLAUDE.local.md
+
+# mcp / browser automation artefacts
+.playwright-mcp/
+
+# os / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# logs
+npm-debug.log*
+pnpm-debug.log*
+*.log
+
+# raw source assets (keep processed ones in public/)
+assets-raw/
+*.blend1

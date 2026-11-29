@@ -1,0 +1,138 @@
+# Switchbacks — Task tracker
+
+Source of truth for progress. Claude Code ticks a task (`[x]`) only when its "Done when" is met and checks pass,
+then adds a line to the log at the bottom. Full spec: `docs/SRS.md`.
+
+Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[!]` blocked (note why in the log)
+
+## Tasks
+
+60 tasks in 9 epics, about 307 hours in total; each task is sized for one to three Claude Code sessions and has a testable "done when". Estimates are for hands-on work; Claude Code usually shortens the coding tasks, but not art, content writing or visual tuning.
+
+| Epic | Tasks | Hours |
+| --- | --- | --- |
+| E0 Foundation | 8 | 26 |
+| E1 Drive core | 7 | 23 |
+| E2 3D world | 12 | 65 |
+| E3 Stops | 9 | 68 |
+| E4 Devices and HUD | 6 | 28 |
+| E5 Audio | 4 | 17 |
+| E6 Pages and content | 6 | 41 |
+| E7 Lite and reduced motion | 2 | 10 |
+| E8 Hardening and launch | 6 | 29 |
+
+### E0 · Foundation
+
+| Status / ID | Task | Depends on | Est (h) | Done when |
+| --- | --- | --- | --- | --- |
+| [ ] T0.1 | Init Next.js 16, TypeScript strict, pnpm, Tailwind v4, ESLint, Prettier; deploy to Vercel | none | 3 | Preview and production URLs live |
+| [ ] T0.2 | GitHub Actions: typecheck, lint, Vitest, Playwright scaffold | T0.1 | 3 | PR shows all checks green |
+| [ ] T0.3 | Design tokens (UI + 4 time-of-day palettes), fonts via `next/font`, type scale | T0.1 | 3 | Token page renders all colours and type sizes |
+| [ ] T0.4 | Content layer: Velite + Zod schemas for stops, stones, signs, projects, photos | T0.1 | 4 | Invalid content fails the build with a clear error |
+| [ ] T0.5 | Shared UI: Header, Footer, Button, Card, Postcard shell | T0.3 | 4 | Components keyboard-accessible, axe clean |
+| [ ] T0.6 | `/highway` recruiter page with real content and resume PDF; print styles | T0.4, T0.5 | 4 | Readable in under 2 minutes; prints on 2 pages |
+| [ ] T0.7 | SEO base: metadata, sitemap, robots, JSON-LD (Person, WebSite) | T0.6 | 2 | Rich-results test passes |
+| [ ] T0.8 | Lighthouse CI, bundle-size budget, axe in CI | T0.2 | 3 | CI fails when a budget is broken |
+
+### E1 · Drive core (no real 3D yet)
+
+| Status / ID | Task | Depends on | Est (h) | Done when |
+| --- | --- | --- | --- | --- |
+| [ ] T1.1 | `lib/route.ts`: curve from control points, arc-length mapping, stop `t` values | T0.4 | 4 | Unit tests: equal scroll gives equal distance (within 1%) |
+| [ ] T1.2 | `lib/smoothing.ts`: critically damped spring, frame-rate independent | none | 2 | Tests at 30, 60, 120 fps give the same curve |
+| [ ] T1.3 | Zustand stores: drive, ui, audio, collection | T0.1 | 2 | Store tests pass; no re-render storms (selectors) |
+| [ ] T1.4 | Lenis on GSAP ticker; scroll length from stops; p to t mapping with dwell plateaus | T1.1-T1.3 | 5 | Car position parks at each stop for about 6% of scroll |
+| [ ] T1.5 | Stop overlays: HTML panel per stop, enter/exit by stop weight, live-region announcement | T1.4 | 5 | All 9 overlays readable by scrolling and by screen reader |
+| [ ] T1.6 | Keyboard stop navigation, hash deep links, restore position on return | T1.5 | 3 | E2E: `/#stop-05` opens the dhaba; back button restores |
+| [ ] T1.7 | Debug panel (leva) with p, t, stop, fps, tier; enabled by `?debug` | T1.4 | 2 | Panel hidden in production unless flag set |
+
+### E2 · 3D world
+
+| Status / ID | Task | Depends on | Est (h) | Done when |
+| --- | --- | --- | --- | --- |
+| [ ] T2.1 | R3F canvas, `lib/tier.ts` detection, PerformanceMonitor downgrade, disposal, context-loss fallback | T1.3 | 5 | `?tier=` override works; forced context loss shows Lite |
+| [ ] T2.2 | `scripts/gen-terrain.ts` carved heightmap; Terrain component with height/slope colour shader | T1.1, T2.1 | 8 | Road sits flush on terrain everywhere; no z-fighting |
+| [ ] T2.3 | Road ribbon mesh, line shader, hairpin parapets | T1.1, T2.1 | 6 | Lines continuous through hairpins; no twisted frames |
+| [ ] T2.4 | Sky shader, `lib/timeOfDay.ts` keyframes, sun, hemisphere light, fog | T2.1 | 6 | Scrubbing p shows smooth dawn to night; tests for interpolation |
+| [ ] T2.5 | Pines: Poisson placement, instancing per tier, wind sway | T2.2 | 5 | Tier counts respected; none on the road |
+| [ ] T2.6 | Poster ridge background layers | T2.4 | 3 | Layers tint with time of day |
+| [ ] T2.7 | Toon material system with palette ramps | T0.3 | 3 | One material factory used by all meshes |
+| [ ] T2.8 | Post-processing per tier (outline, grain, grade) | T2.1 | 3 | Off on Low; under 3 ms GPU on High |
+| [ ] T2.9 | Car controller with placeholder car: wheels, roll, pitch, bob, exhaust | T1.4 | 6 | Car follows road smoothly at any scroll speed |
+| [ ] T2.10 | Car model in Blender, Draco glTF, headlights; swap into controller | T2.9 | 10 | Under 300 KB, under 15k triangles |
+| [ ] T2.11 | Camera rig: chase, hairpin swing, stop framing blend | T2.9 | 6 | No clipping into terrain; stop framings match content |
+| [ ] T2.12 | Asset streaming per stop (Suspense, preload next stop) | T2.1 | 4 | Network shows props loading one stop ahead |
+
+### E3 · Stops
+
+| Status / ID | Task | Depends on | Est (h) | Done when |
+| --- | --- | --- | --- | --- |
+| [ ] T3.0 | Ignition: poster as LCP image, title, two buttons, rev interaction, exhaust | T1.5, T2.9 | 6 | LCP under 2 s; Space/hold revs needle |
+| [ ] T3.1 | Learner's road: billboard with SlayerConnect, L-plate peel | T1.5 | 4 | Plate peels once per visit |
+| [ ] T3.2 | Town: buildings, three signboards, interest fact cards, festival dancer | T1.5, T2.12 | 6 | Cards open by click and keyboard |
+| [ ] T3.3 | Checkpoint: `lib/tokenBucket.ts` (tested), barrier, instanced queue, Honk, 429 sign, fail-open toggle | T1.5 | 10 | Rate and burst behave as the tested model; 429 announced |
+| [ ] T3.4 | Crossroads: signpost, compass needle spring, signal bars, convoy follow | T1.5 | 8 | Convoy keeps spacing on hairpins |
+| [ ] T3.5 | Dhaba: props, forecast chart draw, pots resize, tiffins, NGO van path | T1.5, T2.12 | 8 | Sequence completes and reverses cleanly |
+| [ ] T3.6 | Toll plaza: `lib/tollRace.ts` (tested), booth, race, receipt, 599-dot strip | T1.5 | 8 | Always one charge, one replay; reduced-motion text version |
+| [ ] T3.7 | Rally: `scripts/fetch-stats.ts` with snapshot, rating ridges, results board, drift | T1.5 | 8 | Ridge matches data; works offline from snapshot |
+| [ ] T3.8 | Summit: night props, campfire, photo prints, tabla hookup, postcard form | T5.3, T6.6 | 10 | Form sends; tabla playable by keys |
+
+### E4 · Devices and HUD
+
+| Status / ID | Task | Depends on | Est (h) | Done when |
+| --- | --- | --- | --- | --- |
+| [ ] T4.1 | Milestone stones: placement, flip, fact card, collection store, reward | T2.3 | 6 | Collected count persists; reward unlocks at all stones |
+| [ ] T4.2 | Signboards from `content/signs.ts` | T2.3 | 3 | Text is real HTML, readable at all tiers |
+| [ ] T4.3 | Viewfinder capture and film strip (GSAP Flip) | T1.5 | 6 | Strip shows visited stops; click jumps |
+| [ ] T4.4 | HUD: speedometer, altimeter, trip meter; mobile pill | T1.4 | 6 | Needle follows scroll velocity without jitter |
+| [ ] T4.5 | Map overlay with fast travel | T4.4 | 5 | Selecting a stop drives there in under 2 s |
+| [ ] T4.6 | Cursor labels on fine pointers | T1.5 | 2 | Absent on touch devices |
+
+### E5 · Audio
+
+| Status / ID | Task | Depends on | Est (h) | Done when |
+| --- | --- | --- | --- | --- |
+| [ ] T5.1 | Web Audio wrapper, unlock on gesture, persisted toggle, lazy loading | T1.3 | 4 | No audio requests before sound is enabled |
+| [ ] T5.2 | Ambience crossfade by t, UI bols, engine | T5.1 | 4 | Smooth crossfades, no clicks |
+| [ ] T5.3 | Tabla instrument: samples, D F J K keys, auto taal | T5.1 | 5 | Latency under 50 ms on desktop |
+| [ ] T5.4 | Record or source sounds, build sprites, record licences | none | 4 | Licences listed in `/garage` |
+
+### E6 · Pages and content
+
+| Status / ID | Task | Depends on | Est (h) | Done when |
+| --- | --- | --- | --- | --- |
+| [ ] T6.1 | `/stops/[slug]` template and MDX components (route map, framed screenshot, code excerpt) | T0.4 | 8 | One story renders with all 7 parts |
+| [ ] T6.2 | Write 5 project stories (Vedant writes, Claude edits) | T6.1 | 15 | Reviewed and published |
+| [ ] T6.3 | `scripts/process-photos.ts` and `/roll` with lightbox | T0.4 | 6 | EXIF stripped; keyboard lightbox |
+| [ ] T6.4 | `/garage` reading CI artefacts (Lighthouse, bundle, test counts) | T0.8 | 4 | Numbers update on each deploy |
+| [ ] T6.5 | 404 page, OG images per page | T0.5 | 3 | Share previews correct |
+| [ ] T6.6 | `/api/contact`: Zod, Turnstile, honeypot, rate limit, Resend; tests | T3.3 | 5 | Spam attempts rejected in tests; real email arrives |
+
+### E7 · Lite and reduced motion
+
+| Status / ID | Task | Depends on | Est (h) | Done when |
+| --- | --- | --- | --- | --- |
+| [ ] T7.1 | `scripts/render-posters.ts`: capture a still per stop from the 3D scene | T3.8 | 4 | 9 posters regenerated by one command |
+| [ ] T7.2 | Lite drive (panels + same overlays) and reduced-motion path | T7.1 | 6 | Full story works with WebGL disabled |
+
+### E8 · Hardening and launch
+
+| Status / ID | Task | Depends on | Est (h) | Done when |
+| --- | --- | --- | --- | --- |
+| [ ] T8.1 | Accessibility audit: keyboard, screen readers (NVDA, VoiceOver), contrast on 4 palettes | all of E3 | 6 | Zero serious axe issues; manual checklist signed off |
+| [ ] T8.2 | Performance on reference devices; memory and disposal; budgets | all of E2, E3 | 8 | NFR-P1 to P7 met |
+| [ ] T8.3 | Cross-browser: iOS Safari scroll and audio, Firefox, Samsung Internet | T8.2 | 4 | E2E green on WebKit and mobile viewport |
+| [ ] T8.4 | Security headers and CSP with nonces | T6.6 | 3 | securityheaders.com grade A |
+| [ ] T8.5 | Complete E2E journeys and visual regression | T7.2 | 5 | NFR-M3 and M4 met |
+| [ ] T8.6 | Launch: domain, analytics, README, screen recording | all | 3 | Live on the custom domain |
+
+### Critical path
+
+T0.1 > T1.1 > T1.4 > T2.1 > T2.2 > T2.9 > T2.11 > stops (E3) > T7.1 > T7.2 > T8.2 > launch. Content (stories, photos, facts, sounds) runs in parallel and must be ready by week 10.
+
+
+## Progress log
+
+| Date | Task | Commit | Notes |
+| --- | --- | --- | --- |
+| 2026-11-29 | Setup | (see git log) | Repo, docs, Claude Code config, MCP servers |
