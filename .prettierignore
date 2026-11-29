@@ -1,0 +1,19 @@
+# hand-written docs keep their own wrapping
+docs/
+CLAUDE.md
+AGENTS.md
+
+# generated / installed
+.next/
+out/
+build/
+coverage/
+node_modules/
+pnpm-lock.yaml
+next-env.d.ts
+.velite/
+
+# hand-maintained config and readme
+README.md
+.claude/
+.mcp.json
