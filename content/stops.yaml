@@ -1,0 +1,109 @@
+# The nine stops, bottom to top (SRS 3.2, copy drafts from docs/CONCEPT.md §4).
+# t, dwell and camera are placeholders, evenly spaced until the road exists:
+# real t values come in T1.1, camera framings in T2.11. timeOfDay is a first guess for T2.4.
+
+- id: ignition
+  index: 0
+  t: 0
+  dwell: 0.06
+  timeOfDay: dawn
+  kicker: Stop 00 · Ignition
+  title: Vedant Kulkarni. Let's take a drive.
+  body: Frontend and systems engineer. Mountain person. Occasional tabla player.
+  camera: { offset: [0, 4, -9], lookAt: [0, 1.2, 0] }
+  links:
+    - { label: Take the highway (2-min version), href: /highway }
+
+- id: learner
+  index: 1
+  t: 0.125
+  dwell: 0.06
+  timeOfDay: dawn
+  kicker: Stop 01 · Learner's road
+  title: SlayerConnect
+  body: "SlayerConnect — my first themed UI: a Demon Slayer-styled developer search, plain HTML, CSS and JS."
+  camera: { offset: [0, 4, -9], lookAt: [0, 1.2, 0] }
+  links:
+    - { label: GitHub, href: "https://github.com/Vedant1703/Slayerconnect" }
+    - { label: Live site, href: "https://slayerconnect.vercel.app" }
+
+- id: town
+  index: 2
+  t: 0.25
+  dwell: 0.06
+  timeOfDay: dawn
+  kicker: Stop 02 · The town
+  title: About me
+  body: CS and Business at IIIT Lucknow. I like to take the wheel. I can drive solo. Road trips with a team are never boring.
+  camera: { offset: [0, 4, -9], lookAt: [0, 1.2, 0] }
+
+- id: checkpoint
+  index: 3
+  t: 0.375
+  dwell: 0.06
+  timeOfDay: noon
+  kicker: Stop 03 · Checkpoint
+  title: Sentinel
+  body: Distributed rate limiter in Go. 50,000+ requests per second per node at 2 ms p99. Fails open when Redis is down.
+  camera: { offset: [0, 4, -9], lookAt: [0, 1.2, 0] }
+  projectSlug: sentinel
+
+- id: crossroads
+  index: 4
+  t: 0.5
+  dwell: 0.06
+  timeOfDay: noon
+  kicker: Stop 04 · Crossroads
+  title: Opensource Compass
+  body: Five Go microservices that score GitHub repos 0–100 for first-time contributors. I led development at a college FOSS event with 10+ contributors. I teach MERN to 180+ students at Axios.
+  camera: { offset: [0, 4, -9], lookAt: [0, 1.2, 0] }
+  projectSlug: compass
+
+- id: dhaba
+  index: 5
+  t: 0.625
+  dwell: 0.06
+  timeOfDay: noon
+  kicker: Stop 05 · The dhaba
+  title: BawarchiAI
+  body: "A zero-waste canteen planner (team project): forecast what will be eaten, route the rest to NGOs. Technology I care about most is the kind that feeds someone."
+  camera: { offset: [0, 4, -9], lookAt: [0, 1.2, 0] }
+  projectSlug: bawarchi
+  links:
+    - { label: GitHub, href: "https://github.com/Vedant1703/BAWARCHI.AI" }
+    - { label: Live site, href: "https://bawarchi-ai-rust.vercel.app" }
+
+- id: toll
+  index: 6
+  t: 0.75
+  dwell: 0.06
+  timeOfDay: golden
+  kicker: Stop 06 · Toll plaza
+  title: CashPilot AI
+  body: Receivables and payments on PayPal Invoicing. Money is never charged twice. 599 tests · 18 E2E · WCAG checked · 360 px.
+  camera: { offset: [0, 4, -9], lookAt: [0, 1.2, 0] }
+  projectSlug: cashpilot
+
+- id: rally
+  index: 7
+  t: 0.875
+  dwell: 0.06
+  timeOfDay: golden
+  kicker: Stop 07 · Rally stage
+  title: Hackathons and contests
+  body: DevMatrix — 1st (CampusEx). Reckon 7.0 — 1st. Flipkart GRiD — semifinal. LeetCode peak 1858 (Knight, top 6.04%). Codeforces peak 1417 (Specialist).
+  camera: { offset: [0, 4, -9], lookAt: [0, 1.2, 0] }
+  projectSlug: campusex
+
+- id: summit
+  index: 8
+  t: 1
+  dwell: 0.06
+  timeOfDay: night
+  kicker: Stop 08 · Summit camp
+  title: Wish you were here.
+  body: The road keeps going. Want to drive the next stretch together?
+  camera: { offset: [0, 4, -9], lookAt: [0, 1.2, 0] }
+  links:
+    - { label: GitHub, href: "https://github.com/Vedant1703" }
+    - { label: Email, href: "mailto:vedantkulkarni1703@gmail.com" }

@@ -1,4 +1,4 @@
-import { site } from "@/content/site";
+import { site } from "#content";
 
 export default function Home() {
   return (

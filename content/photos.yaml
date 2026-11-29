@@ -1,0 +1,3 @@
+# Photo roll metadata (FR-G3, FR-C3). Filled in T6.3 once photos are processed (EXIF stripped).
+# Each entry: { id, src: /photos/<file>, alt, caption, stopId? }
+[]

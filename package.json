@@ -6,12 +6,13 @@
     "node": ">=22 <23"
   },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "velite build && next dev",
+    "build": "velite build --strict && next build",
     "start": "next start",
-    "typecheck": "next typegen && tsc --noEmit",
+    "content": "velite build --strict",
+    "typecheck": "velite build --strict --silent && next typegen && tsc --noEmit",
     "lint": "eslint .",
-    "test": "vitest run",
+    "test": "velite build --strict --silent && vitest run",
     "test:e2e": "playwright test",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
@@ -35,6 +36,7 @@
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
+    "velite": "0.4.0",
     "vitest": "^5.1.2"
   },
   "packageManager": "pnpm@12.23.0"

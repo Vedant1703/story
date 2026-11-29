@@ -1,0 +1,27 @@
+# BRO-style road signboards (FR-P3, lines from docs/CONCEPT.md §4).
+# t and side are placeholders until T4.2; each sits just before its stop.
+
+- id: l-plates
+  t: 0.1
+  side: right
+  text: Every expert was once on L-plates.
+
+- id: fail-open
+  t: 0.35
+  side: left
+  text: Fail open, not off the cliff.
+
+- id: convoy
+  t: 0.47
+  side: right
+  text: Lead the convoy, but check the mirrors.
+
+- id: share-left
+  t: 0.6
+  side: left
+  text: Cook what's eaten, share what's left.
+
+- id: pay-once
+  t: 0.72
+  side: right
+  text: Pay once. Even if you tap twice.

@@ -28,7 +28,7 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[!]` blocked (note why
 | [x] T0.1 | Init Next.js 16, TypeScript strict, pnpm, Tailwind v4, ESLint, Prettier; deploy to Vercel | none | 3 | Preview and production URLs live |
 | [x] T0.2 | GitHub Actions: typecheck, lint, Vitest, Playwright scaffold | T0.1 | 3 | PR shows all checks green |
 | [ ] T0.3 | Design tokens (UI + 4 time-of-day palettes), fonts via `next/font`, type scale | T0.1 | 3 | Token page renders all colours and type sizes |
-| [ ] T0.4 | Content layer: Velite + Zod schemas for stops, stones, signs, projects, photos | T0.1 | 4 | Invalid content fails the build with a clear error |
+| [x] T0.4 | Content layer: Velite + Zod schemas for stops, stones, signs, projects, photos | T0.1 | 4 | Invalid content fails the build with a clear error |
 | [ ] T0.5 | Shared UI: Header, Footer, Button, Card, Postcard shell | T0.3 | 4 | Components keyboard-accessible, axe clean |
 | [ ] T0.6 | `/highway` recruiter page with real content and resume PDF; print styles | T0.4, T0.5 | 4 | Readable in under 2 minutes; prints on 2 pages |
 | [ ] T0.7 | SEO base: metadata, sitemap, robots, JSON-LD (Person, WebSite) | T0.6 | 2 | Rich-results test passes |
@@ -82,7 +82,7 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[!]` blocked (note why
 | Status / ID | Task | Depends on | Est (h) | Done when |
 | --- | --- | --- | --- | --- |
 | [ ] T4.1 | Milestone stones: placement, flip, fact card, collection store, reward | T2.3 | 6 | Collected count persists; reward unlocks at all stones |
-| [ ] T4.2 | Signboards from `content/signs.ts` | T2.3 | 3 | Text is real HTML, readable at all tiers |
+| [ ] T4.2 | Signboards from `content/signs.yaml` | T2.3 | 3 | Text is real HTML, readable at all tiers |
 | [ ] T4.3 | Viewfinder capture and film strip (GSAP Flip) | T1.5 | 6 | Strip shows visited stops; click jumps |
 | [ ] T4.4 | HUD: speedometer, altimeter, trip meter; mobile pill | T1.4 | 6 | Needle follows scroll velocity without jitter |
 | [ ] T4.5 | Map overlay with fast travel | T4.4 | 5 | Selecting a stop drives there in under 2 s |
@@ -139,3 +139,4 @@ T0.1 > T1.1 > T1.4 > T2.1 > T2.2 > T2.9 > T2.11 > stops (E3) > T7.1 > T7.2 > T8.
 | 2026-11-29 | T0.1 | f804085, 392b446 | Next.js 16.4.6 scaffold, Tailwind v4, ESLint, Prettier, Vitest smoke test, placeholder page |
 | 2026-11-29 | T0.1 | (this commit) | Done. Production https://story-sigma-seven.vercel.app · preview https://story-hzuvgdhzi-vedant1703s-projects.vercel.app (PR #1). Added vercel.json framework pin after a STATIC_BUILD_NO_OUT_DIR failure |
 | 2026-11-29 | T0.2 | (this commit) | GitHub Actions CI (check: typecheck, lint, format, unit; e2e: Playwright on Chromium desktop + 390 px). PR #2 all checks green |
+| 2026-11-29 | T0.4 | (this commit) | Velite 0.4 + Zod schemas for site, stops, stones, signs, photos, projects (YAML + MDX); cross-collection rules in src/lib/contentRules.ts; `velite build --strict` gates build/typecheck/test; TODO(content) warns (CONTENT_STRICT=1 fails). Seed content from CONCEPT/CONTENT-SOURCES; t/camera values are placeholders for T1.1/T2.11 |
