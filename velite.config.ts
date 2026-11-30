@@ -1,5 +1,6 @@
 import { defineCollection, defineConfig, s } from "velite";
 import { checkContent, findPlaceholders, STOP_IDS } from "./src/lib/contentRules";
+import { createRoute } from "./src/lib/route";
 
 // Schemas follow SRS 6.2. Messages are written for whoever edits content/, not for developers.
 
@@ -17,6 +18,18 @@ const vec3 = s.tuple([s.number(), s.number(), s.number()], {
 const href = s
   .string()
   .regex(/^(https:\/\/|mailto:|\/)/, "href must start with https://, mailto: or /");
+// World footprint is about 1,200 x 1,200 m with a ~450 m mountain (SRS 4.1).
+const worldPoint = s.tuple(
+  [
+    s.number().min(-600, "x must be within -600..600 m").max(600, "x must be within -600..600 m"),
+    s
+      .number()
+      .min(0, "y (height) must be within 0..600 m")
+      .max(600, "y (height) must be within 0..600 m"),
+    s.number().min(-600, "z must be within -600..600 m").max(600, "z must be within -600..600 m"),
+  ],
+  { invalid_type_error: "at must be three numbers [x, y, z] in metres" },
+);
 const link = s.object({ label: s.string().min(1), href });
 const id = s.string().regex(/^[a-z0-9-]+$/, "id must be lowercase letters, digits and dashes");
 
@@ -32,26 +45,48 @@ const site = defineCollection({
   }),
 });
 
+const route = defineCollection({
+  name: "Route",
+  pattern: "route.yaml",
+  single: true,
+  schema: s.object({
+    points: s
+      .array(
+        s.object({
+          id: s
+            .string()
+            .regex(/^[a-z0-9-]+$/, "point id must be lowercase letters, digits and dashes"),
+          at: worldPoint,
+        }),
+      )
+      .min(4, "the road needs at least 4 control points"),
+  }),
+});
+
 const stops = defineCollection({
   name: "Stop",
   pattern: "stops.yaml",
-  schema: s.object({
-    id: s.enum(STOP_IDS, {
-      errorMap: () => ({ message: `id must be one of: ${STOP_IDS.join(", ")}` }),
-    }),
-    index: s.number().int().min(0).max(8, "index must be 0-8"),
-    t: unit("t"),
-    dwell: s.number().min(0).max(0.2, "dwell must be between 0 and 0.2 (about 0.06 is normal)"),
-    timeOfDay: s.enum(["dawn", "noon", "golden", "night"], {
-      errorMap: () => ({ message: "timeOfDay must be dawn, noon, golden or night" }),
-    }),
-    kicker: s.string().min(1),
-    title: s.string().min(1),
-    body: s.string().min(1),
-    camera: s.object({ offset: vec3, lookAt: vec3 }),
-    links: s.array(link).optional(),
-    projectSlug: s.string().optional(),
-  }),
+  schema: s
+    .object({
+      id: s.enum(STOP_IDS, {
+        errorMap: () => ({ message: `id must be one of: ${STOP_IDS.join(", ")}` }),
+      }),
+      index: s.number().int().min(0).max(8, "index must be 0-8"),
+      anchor: s.string().min(1, "anchor must name a point id from route.yaml"),
+      dwell: s.number().min(0).max(0.2, "dwell must be between 0 and 0.2 (about 0.06 is normal)"),
+      timeOfDay: s.enum(["dawn", "noon", "golden", "night"], {
+        errorMap: () => ({ message: "timeOfDay must be dawn, noon, golden or night" }),
+      }),
+      kicker: s.string().min(1),
+      title: s.string().min(1),
+      body: s.string().min(1),
+      camera: s.object({ offset: vec3, lookAt: vec3 }),
+      links: s.array(link).optional(),
+      projectSlug: s.string().optional(),
+    })
+    // t (road fraction 0..1) is worked out from the anchor in `prepare`; declared here so the
+    // generated Stop type has it (SRS 6.2).
+    .transform((stop) => ({ ...stop, t: Number.NaN })),
 });
 
 const stones = defineCollection({
@@ -111,7 +146,7 @@ const projects = defineCollection({
     .transform(({ path, ...rest }) => ({ slug: path.replace(/^projects\//, ""), ...rest })),
 });
 
-export const collections = { site, stops, stones, signs, photos, projects };
+export const collections = { site, route, stops, stones, signs, photos, projects };
 
 export function createContentConfig(root: string, output: string) {
   return defineConfig({
@@ -128,6 +163,11 @@ export function createContentConfig(root: string, output: string) {
             problems.map((p) => `  ✗ ${p}`).join("\n"),
         );
       }
+      // Stop positions: the road fraction at each stop's anchor point.
+      const road = createRoute(data.route.points.map((p) => p.at));
+      const pointIndex = new Map(data.route.points.map((p, i) => [p.id, i]));
+      for (const stop of data.stops) stop.t = road.tAtPoint(pointIndex.get(stop.anchor)!);
+
       const placeholders = findPlaceholders(data);
       if (placeholders.length > 0) {
         const list = placeholders.map((p) => `  • ${p}`).join("\n");

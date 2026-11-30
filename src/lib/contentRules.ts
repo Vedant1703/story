@@ -21,7 +21,8 @@ export const STONES_MAX = 12;
 interface StopLike {
   id: string;
   index: number;
-  t: number;
+  /** id of the route control point the stop sits on (content/route.yaml). */
+  anchor: string;
   projectSlug?: string;
 }
 interface WithId {
@@ -35,6 +36,7 @@ interface ProjectLike {
 }
 
 export interface ContentSet {
+  route: { points: WithId[] };
   stops: StopLike[];
   stones: WithId[];
   signs: WithId[];
@@ -45,6 +47,15 @@ export interface ContentSet {
 /** Returns human-readable problems; an empty array means the content is valid. */
 export function checkContent(c: ContentSet): string[] {
   const problems: string[] = [];
+
+  // Route: unique point ids; stops anchor to them.
+  const pointIndex = new Map(c.route.points.map((p, i) => [p.id, i]));
+  problems.push(
+    ...duplicates(
+      "route.yaml",
+      c.route.points.map((p) => p.id),
+    ),
+  );
 
   // Stops: exactly the nine, in road order.
   if (c.stops.length !== STOP_IDS.length) {
@@ -57,13 +68,31 @@ export function checkContent(c: ContentSet): string[] {
         `stops.yaml › ${stop.id}: index ${stop.index} is out of sequence (expected ${i})`,
       );
     }
-    const prev = byIndex[i - 1];
-    if (prev && stop.t <= prev.t) {
+    const at = pointIndex.get(stop.anchor);
+    if (at === undefined) {
       problems.push(
-        `stops.yaml › ${stop.id}: t ${stop.t} must be greater than ${prev.id}'s t ${prev.t} (stops follow the road)`,
+        `stops.yaml › ${stop.id}: anchor "${stop.anchor}" is not a point id in route.yaml`,
+      );
+      return;
+    }
+    const prev = byIndex[i - 1];
+    const prevAt = prev && pointIndex.get(prev.anchor);
+    if (prev && prevAt !== undefined && at <= prevAt) {
+      problems.push(
+        `stops.yaml › ${stop.id}: anchor "${stop.anchor}" must come after ${prev.id}'s anchor "${prev.anchor}" in route.yaml (stops follow the road)`,
       );
     }
   });
+  const first = c.route.points[0]?.id;
+  const last = c.route.points.at(-1)?.id;
+  const ignition = c.stops.find((s) => s.id === "ignition");
+  const summit = c.stops.find((s) => s.id === "summit");
+  if (ignition && first && ignition.anchor !== first) {
+    problems.push(`stops.yaml › ignition: anchor must be the first route point "${first}"`);
+  }
+  if (summit && last && summit.anchor !== last) {
+    problems.push(`stops.yaml › summit: anchor must be the last route point "${last}"`);
+  }
   for (const id of STOP_IDS) {
     if (!c.stops.some((s) => s.id === id)) problems.push(`stops.yaml: missing stop "${id}"`);
   }

@@ -49,19 +49,55 @@ afterEach(() => {
 });
 
 describe("content build", { timeout: 30_000 }, () => {
-  it("accepts the real content/ folder", () => {
-    const { status, output } = build(scratchContent(() => {}));
+  it("accepts the real content/ folder and works out stop t from anchors", () => {
+    const dir = scratchContent(() => {});
+    const { status, output } = build(dir);
     expect(output).not.toContain("Schema validation failed");
     expect(status).toBe(0);
+
+    const stops = JSON.parse(readFileSync(join(dir, ".velite/stops.json"), "utf8")) as {
+      id: string;
+      t: number;
+    }[];
+    const ts = stops.map((s) => s.t);
+    expect(stops[0]).toMatchObject({ id: "ignition", t: 0 });
+    expect(stops.at(-1)!.id).toBe("summit");
+    expect(stops.at(-1)!.t).toBeCloseTo(1, 12);
+    ts.slice(1).forEach((t, i) => expect(t).toBeGreaterThan(ts[i]!));
   });
 
   it("fails on an out-of-range value and names the file and field", () => {
-    const dir = scratchContent((c) => edit(join(c, "stops.yaml"), /^  t: 0\.375$/m, "  t: 1.5"));
+    const dir = scratchContent((c) => edit(join(c, "stones.yaml"), /^  t: 0\.08$/m, "  t: 1.5"));
     const { status, output } = build(dir);
     expect(status).not.toBe(0);
-    expect(output).toContain("content/stops.yaml");
-    expect(output).toMatch(/t must be between 0 and 1\s+\[3\]\.t/);
+    expect(output).toContain("content/stones.yaml");
+    expect(output).toMatch(/t must be between 0 and 1\s+\[0\]\.t/);
     expect(output).toContain("Schema validation failed");
+  });
+
+  it("fails on a road point outside the world", () => {
+    const dir = scratchContent((c) =>
+      edit(
+        join(c, "route.yaml"),
+        "{ id: hairpin-1, at: [342, 50, 380] }",
+        "{ id: hairpin-1, at: [342, 50, 980] }",
+      ),
+    );
+    const { status, output } = build(dir);
+    expect(status).not.toBe(0);
+    expect(output).toContain("content/route.yaml");
+    expect(output).toMatch(/z must be within -600\.\.600 m\s+points\.\[2\]\.at\.\[2\]/);
+  });
+
+  it("fails when a stop anchors to a point that is not on the road", () => {
+    const dir = scratchContent((c) =>
+      edit(join(c, "stops.yaml"), /^  anchor: hairpin-3$/m, "  anchor: hairpin-33"),
+    );
+    const { status, output } = build(dir);
+    expect(status).not.toBe(0);
+    expect(output).toContain(
+      '✗ stops.yaml › checkpoint: anchor "hairpin-33" is not a point id in route.yaml',
+    );
   });
 
   it("fails on an unknown enum value with the allowed options", () => {
