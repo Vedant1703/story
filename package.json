@@ -22,11 +22,13 @@
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "three": "0.187.0"
+    "three": "0.187.0",
+    "zustand": "5.1.0"
   },
   "devDependencies": {
     "@playwright/test": "1.65.1",
     "@tailwindcss/turbopack": "4.3.3",
+    "@testing-library/react": "16.3.3",
     "@types/node": "^22.20.7",
     "@types/react": "^19",
     "@types/react-dom": "^19",
@@ -34,6 +36,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "eslint-config-prettier": "^10.1.9",
+    "happy-dom": "21.0.4",
     "prettier": "^3.10.1",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "4.3.3",
