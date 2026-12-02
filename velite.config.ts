@@ -42,6 +42,8 @@ const site = defineCollection({
     title: s.string().min(1),
     description: s.string().min(1).max(160, "description must be 160 characters or fewer (SEO)"),
     status: s.string().min(1),
+    // /drive preview page (until the drive moves to / at M2)
+    drivePreview: s.object({ title: s.string().min(1), note: s.string().min(1) }).optional(),
   }),
 });
 

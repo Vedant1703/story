@@ -43,7 +43,7 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[!]` blocked (note why
 | [x] T1.2 | `lib/smoothing.ts`: critically damped spring, frame-rate independent | none | 2 | Tests at 30, 60, 120 fps give the same curve |
 | [x] T1.3 | Zustand stores: drive, ui, audio, collection | T0.1 | 2 | Store tests pass; no re-render storms (selectors) |
 
-| [ ] T1.4 | Lenis on GSAP ticker; scroll length from stops; p to t mapping with dwell plateaus | T1.1-T1.3 | 5 | Car position parks at each stop for about 6% of scroll |
+| [x] T1.4 | Lenis on GSAP ticker; scroll length from stops; p to t mapping with dwell plateaus | T1.1-T1.3 | 5 | Car position parks at each stop for about 6% of scroll |
 | [ ] T1.5 | Stop overlays: HTML panel per stop, enter/exit by stop weight, live-region announcement | T1.4 | 5 | All 9 overlays readable by scrolling and by screen reader |
 | [ ] T1.6 | Keyboard stop navigation, hash deep links, restore position on return | T1.5 | 3 | E2E: `/#stop-05` opens the dhaba; back button restores |
 | [ ] T1.7 | Debug panel (leva) with p, t, stop, fps, tier; enabled by `?debug` | T1.4 | 2 | Panel hidden in production unless flag set |
@@ -143,4 +143,6 @@ T0.1 > T1.1 > T1.4 > T2.1 > T2.2 > T2.9 > T2.11 > stops (E3) > T7.1 > T7.2 > T8.
 | 2026-11-29 | T0.2 | (this commit) | GitHub Actions CI (check: typecheck, lint, format, unit; e2e: Playwright on Chromium desktop + 390 px). PR #2 all checks green |
 | 2026-11-29 | T0.4 | (this commit) | Velite 0.4 + Zod schemas for site, stops, stones, signs, photos, projects (YAML + MDX); cross-collection rules in src/lib/contentRules.ts; `velite build --strict` gates build/typecheck/test; TODO(content) warns (CONTENT_STRICT=1 fails). Seed content from CONCEPT/CONTENT-SOURCES; t/camera values are placeholders for T1.1/T2.11 |
 | 2026-11-30 | T1.1 | (this commit) | src/lib/route.ts (centripetal Catmull-Rom, arc-length t, ~0.5 m samples): worst step 0.02% off on the 4.9 km placeholder road (target 1%). content/route.yaml with named points; stops anchor to them and get t at build. Placeholder layout: 8 switchbacks, to tune in T2.2/T2.3 |
+| 2026-11-30 | T1.2 | aa0625e | src/lib/smoothing.ts: exact closed-form critically damped spring + damp(); target treated as moving linearly within a frame. Step target: 30/60/120 fps and jittered frames agree within 1e-6; scroll-like target: 30 vs 120 fps 0.015% (was 1.13% with a held target) |
 | 2026-12-02 | T1.3 | (this commit) | Zustand stores drive/ui/audio/collection with selector hooks; audio + collection persisted (versioned, skipHydration + StoreHydration). Re-render test: 1,000 scroll frames re-render activeStop/visited readers 0 times. ESLint rule bans selector-less store hooks. Browser: no hydration warnings with saved values |
+| 2026-12-02 | T1.4 | (this commit) | src/lib/driveMap.ts (park 6% per stop, drives eased, shared by road length) + ScrollDriver (Lenis on gsap.ticker -> spring -> drive store) on /drive preview (noindex). Unit: each of 9 stops parks 6.00% of scroll. E2E: parks at all 9, reverses, reduced motion. /drive first-load 137 kB gzip (GSAP+Lenis lazy); CLS 0; worst frame 18 ms. Restored missing T1.2 log row |

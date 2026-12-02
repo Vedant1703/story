@@ -3,3 +3,6 @@ name: Switchbacks
 title: Switchbacks — under construction
 description: "Vedant Kulkarni's portfolio: a scroll-driven drive up a Himalayan road. Being built."
 status: Under construction
+drivePreview:
+  title: Switchbacks — drive preview
+  note: "Work in progress: the scroll engine without the 3D world yet. Scroll to drive; the car parks at each of the nine stops."
