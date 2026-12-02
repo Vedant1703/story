@@ -39,8 +39,10 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[!]` blocked (note why
 | Status / ID | Task | Depends on | Est (h) | Done when |
 | --- | --- | --- | --- | --- |
 | [x] T1.1 | `lib/route.ts`: curve from control points, arc-length mapping, stop `t` values | T0.4 | 4 | Unit tests: equal scroll gives equal distance (within 1%) |
-| [ ] T1.2 | `lib/smoothing.ts`: critically damped spring, frame-rate independent | none | 2 | Tests at 30, 60, 120 fps give the same curve |
+
+| [x] T1.2 | `lib/smoothing.ts`: critically damped spring, frame-rate independent | none | 2 | Tests at 30, 60, 120 fps give the same curve |
 | [x] T1.3 | Zustand stores: drive, ui, audio, collection | T0.1 | 2 | Store tests pass; no re-render storms (selectors) |
+
 | [ ] T1.4 | Lenis on GSAP ticker; scroll length from stops; p to t mapping with dwell plateaus | T1.1-T1.3 | 5 | Car position parks at each stop for about 6% of scroll |
 | [ ] T1.5 | Stop overlays: HTML panel per stop, enter/exit by stop weight, live-region announcement | T1.4 | 5 | All 9 overlays readable by scrolling and by screen reader |
 | [ ] T1.6 | Keyboard stop navigation, hash deep links, restore position on return | T1.5 | 3 | E2E: `/#stop-05` opens the dhaba; back button restores |
