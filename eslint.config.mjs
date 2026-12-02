@@ -6,6 +6,22 @@ import prettier from "eslint-config-prettier/flat";
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
+  {
+    // Re-render storms (T1.3): a store hook called without a selector subscribes the component
+    // to every change, e.g. every scroll frame. Use the selector hooks in src/store/*.ts, or
+    // useXStore.getState() in per-frame code (CLAUDE.md rule 5).
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector:
+            "CallExpression[callee.name=/^use(Drive|Ui|Audio|Collection)Store$/][arguments.length=0]",
+          message:
+            "Pass a selector (or use a selector hook from src/store): a bare store hook re-renders on every change.",
+        },
+      ],
+    },
+  },
   // Last: turn off stylistic rules that Prettier owns.
   prettier,
   globalIgnores([
