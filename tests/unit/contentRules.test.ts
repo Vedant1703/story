@@ -23,6 +23,17 @@ describe("checkContent", () => {
     expect(problems).toContain('stops.yaml: missing stop "dhaba"');
   });
 
+  it("requires kickers to read 'Stop NN · Place' with the stop's own number", () => {
+    const c = validSet();
+    c.stops[3] = { ...c.stops[3]!, kicker: "Stop 03 · Checkpoint" };
+    c.stops[4] = { ...c.stops[4]!, kicker: "Stop 05 · Crossroads" };
+    c.stops[5] = { ...c.stops[5]!, kicker: "The dhaba" };
+    expect(checkContent(c)).toEqual([
+      'stops.yaml › crossroads: kicker "Stop 05 · Crossroads" must look like "Stop 04 · Place name"',
+      'stops.yaml › dhaba: kicker "The dhaba" must look like "Stop 05 · Place name"',
+    ]);
+  });
+
   it("rejects stop indexes out of sequence", () => {
     const c = validSet();
     c.stops[3] = { ...c.stops[3]!, index: 4 };

@@ -9,16 +9,9 @@
 // and the driver then starts from wherever the visitor already is.
 import { stops } from "#content";
 import { useEffect } from "react";
-import { createDriveMap } from "@/src/lib/driveMap";
 import { stepSpring, type Spring } from "@/src/lib/smoothing";
 import { useDriveStore } from "@/src/store/drive";
-
-/** Scroll length per stop, in viewport heights (9 stops -> 9 screens). Tune in T1.7. */
-export const SCROLL_VH_PER_STOP = 100;
-/** How quickly the car catches up with the scroll, in seconds. Tune in T1.7. */
-export const FOLLOW_SMOOTH_TIME = 0.35;
-
-const driveMap = createDriveMap(stops);
+import { driveMap, FOLLOW_SMOOTH_TIME, SCROLL_VH_PER_STOP } from "./driveConfig";
 
 export function ScrollDriver() {
   useEffect(() => {

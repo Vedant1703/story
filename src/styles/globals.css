@@ -1,3 +1,9 @@
 @import "tailwindcss";
 
-/* Design tokens (src/styles/tokens.css) and fonts arrive in T0.3. */
+/* Design tokens (src/styles/tokens.css) and fonts arrive in T0.3. Until then, the three panel
+   colours the stop overlays need (docs/CONCEPT.md §5, UI tokens) live here; T0.3 moves them. */
+@theme {
+  --color-paper: #f6efe3;
+  --color-ink: #1f1a17;
+  --color-ink-soft: #6b625b;
+}

@@ -27,6 +27,8 @@ export interface StopHit {
 }
 
 export interface DriveMap {
+  /** Share of scroll over which a stop's weight fades (the option, capped so fades never overlap). */
+  readonly fade: number;
   /** Target road position for scroll progress p (clamped to 0..1). */
   tAt(p: number): number;
   /** The stop whose zone p is in or near, or null between stops. */
@@ -77,6 +79,7 @@ export function createDriveMap(stops: readonly MapStop[], options: DriveMapOptio
   const shape = (u: number) => (1 - ease) * u + ease * u * u * (3 - 2 * u);
 
   return {
+    fade,
     tAt(pIn) {
       const p = clamp01(pIn);
       for (let i = 0; i < n; i++) {

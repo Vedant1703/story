@@ -1,5 +1,6 @@
 // Cross-collection content rules (SRS 3.5, 6.2). Pure functions so they can be unit-tested;
 // velite.config.ts runs them in its `prepare` hook and fails the build on any problem.
+import { KICKER_PATTERN } from "./overlay";
 
 export const STOP_IDS = [
   "ignition",
@@ -23,6 +24,8 @@ interface StopLike {
   index: number;
   /** id of the route control point the stop sits on (content/route.yaml). */
   anchor: string;
+  /** "Stop 03 · Checkpoint": the place name is read out by the live region (overlay.ts). */
+  kicker?: string;
   projectSlug?: string;
 }
 interface WithId {
@@ -95,6 +98,16 @@ export function checkContent(c: ContentSet): string[] {
   }
   for (const id of STOP_IDS) {
     if (!c.stops.some((s) => s.id === id)) problems.push(`stops.yaml: missing stop "${id}"`);
+  }
+  for (const stop of c.stops) {
+    if (stop.kicker === undefined) continue;
+    const match = KICKER_PATTERN.exec(stop.kicker);
+    const number = String(stop.index).padStart(2, "0");
+    if (!match || !stop.kicker.startsWith(`Stop ${number} · `)) {
+      problems.push(
+        `stops.yaml › ${stop.id}: kicker "${stop.kicker}" must look like "Stop ${number} · Place name"`,
+      );
+    }
   }
 
   // Unique ids per collection.

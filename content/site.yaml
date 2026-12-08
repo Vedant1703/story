@@ -6,3 +6,9 @@ status: Under construction
 drivePreview:
   title: Switchbacks — drive preview
   note: "Work in progress: the scroll engine without the 3D world yet. Scroll to drive; the car parks at each of the nine stops."
+# The drive's stop panels (T1.5). announceStop is read out by screen readers when the car parks
+# at a stop; {position} counts from 1, {total} is the number of stops, {place} comes from the
+# stop's kicker ("Stop 03 · Checkpoint" -> Checkpoint) and {title} is the stop title.
+drive:
+  stopsLabel: The drive, stop by stop
+  announceStop: "Stop {position} of {total}: {place}, {title}"

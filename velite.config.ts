@@ -44,6 +44,11 @@ const site = defineCollection({
     status: s.string().min(1),
     // /drive preview page (until the drive moves to / at M2)
     drivePreview: s.object({ title: s.string().min(1), note: s.string().min(1) }).optional(),
+    // Stop panels: the region label and the live-region template (T1.5)
+    drive: s.object({
+      stopsLabel: s.string().min(1),
+      announceStop: s.string().min(1),
+    }),
   }),
 });
 
