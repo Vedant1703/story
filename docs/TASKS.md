@@ -45,7 +45,7 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[!]` blocked (note why
 
 | [x] T1.4 | Lenis on GSAP ticker; scroll length from stops; p to t mapping with dwell plateaus | T1.1-T1.3 | 5 | Car position parks at each stop for about 6% of scroll |
 | [x] T1.5 | Stop overlays: HTML panel per stop, enter/exit by stop weight, live-region announcement | T1.4 | 5 | All 9 overlays readable by scrolling and by screen reader |
-| [ ] T1.6 | Keyboard stop navigation, hash deep links, restore position on return | T1.5 | 3 | E2E: `/#stop-05` opens the dhaba; back button restores |
+| [x] T1.6 | Keyboard stop navigation, hash deep links, restore position on return | T1.5 | 3 | E2E: `/#stop-05` opens the dhaba; back button restores |
 | [ ] T1.7 | Debug panel (leva) with p, t, stop, fps, tier; enabled by `?debug` | T1.4 | 2 | Panel hidden in production unless flag set |
 
 ### E2 · 3D world
@@ -147,3 +147,4 @@ T0.1 > T1.1 > T1.4 > T2.1 > T2.2 > T2.9 > T2.11 > stops (E3) > T7.1 > T7.2 > T8.
 | 2026-12-02 | T1.3 | (this commit) | Zustand stores drive/ui/audio/collection with selector hooks; audio + collection persisted (versioned, skipHydration + StoreHydration). Re-render test: 1,000 scroll frames re-render activeStop/visited readers 0 times. ESLint rule bans selector-less store hooks. Browser: no hydration warnings with saved values |
 | 2026-12-02 | T1.4 | (this commit) | src/lib/driveMap.ts (park 6% per stop, drives eased, shared by road length) + ScrollDriver (Lenis on gsap.ticker -> spring -> drive store) on /drive preview (noindex). Unit: each of 9 stops parks 6.00% of scroll. E2E: parks at all 9, reverses, reduced motion. /drive first-load 137 kB gzip (GSAP+Lenis lazy); CLS 0; worst frame 18 ms. Restored missing T1.2 log row |
 | 2026-12-08 | T1.5 | (this commit) | 9 server-rendered stop panels (src/drive/stops) placed at their stops and pinned while parked; OverlayFader fades by stop weight outside React; polite live region says "Stop N of 9: Place, Title" after 600 ms parked (copy in site.yaml). Panels never leave the a11y tree, so Tab/screen readers walk the story and focusing a link drives to its stop. E2E 18/18 (desktop + 390 px, dev and prod), axe: 0 serious/critical. /drive first-load 137.8 kB gzip |
+| 2026-12-08 | T1.6 | (this commit) | src/lib/stopNav.ts (tested) + DriveNav: arrows/Page keys/Home/End drive stop to stop (presses queue during a glide; focus moves to the stop's panel), /drive#stop-05 opens the dhaba, hash follows the car via replaceState, scroll position kept in history.state so Back/reload restore it. Programmatic moves go through Lenis (scrollControl.ts). E2E 38/38 dev + prod. /drive 138.9 kB |

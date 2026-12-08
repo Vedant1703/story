@@ -7,14 +7,12 @@
 // stay visible and scroll past in order.
 import { site, stops } from "#content";
 import { fillTemplate, overlayBoxes, placeFromKicker } from "@/src/lib/overlay";
+import { stopAnchorId } from "@/src/lib/stopNav";
 import { driveMap, SCROLL_VH_PER_STOP } from "../scroll/driveConfig";
 import { OverlayFader } from "./OverlayFader";
 import { StopAnnouncer } from "./StopAnnouncer";
 
 const boxes = overlayBoxes(driveMap, stops.length, stops.length * SCROLL_VH_PER_STOP);
-
-/** Deep-link id for stop i: "stop-05" (T1.6 hash links). */
-export const stopAnchorId = (index: number) => `stop-${String(index).padStart(2, "0")}`;
 
 export function StopOverlays() {
   const announcements = Object.fromEntries(
@@ -40,7 +38,8 @@ export function StopOverlays() {
             key={stop.id}
             id={stopAnchorId(i)}
             aria-labelledby={headingId}
-            className="absolute inset-x-0"
+            tabIndex={-1} // focus target for keyboard stop navigation (DriveNav)
+            className="absolute inset-x-0 outline-none"
             style={{ top: `${box.top}vh`, height: `${box.height}vh` }}
           >
             <div className="sticky top-0 flex h-screen items-end justify-center px-3 pb-28 sm:justify-start sm:px-8 sm:pb-8">

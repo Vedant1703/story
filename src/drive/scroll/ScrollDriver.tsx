@@ -12,6 +12,7 @@ import { useEffect } from "react";
 import { stepSpring, type Spring } from "@/src/lib/smoothing";
 import { useDriveStore } from "@/src/store/drive";
 import { driveMap, FOLLOW_SMOOTH_TIME, SCROLL_VH_PER_STOP } from "./driveConfig";
+import { registerScroller } from "./scrollControl";
 
 export function ScrollDriver() {
   useEffect(() => {
@@ -74,7 +75,12 @@ async function startDriving(): Promise<() => void> {
 
   gsap.ticker.lagSmoothing(0); // one clock, no catch-up jumps after a stall
   gsap.ticker.add(tick);
+  // Programmatic moves (keyboard, deep links...) glide through Lenis instead of fighting it.
+  const unregister = lenis
+    ? registerScroller((top, { immediate }) => lenis.scrollTo(top, { immediate, force: true }))
+    : () => {};
   return () => {
+    unregister();
     gsap.ticker.remove(tick);
     lenis?.destroy();
   };

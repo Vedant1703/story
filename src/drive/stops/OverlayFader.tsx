@@ -10,7 +10,7 @@
 import { useEffect } from "react";
 import { overlayLook } from "@/src/lib/overlay";
 import { useDriveStore } from "@/src/store/drive";
-import { driveMap } from "../scroll/driveConfig";
+import { scrollToStop } from "../scroll/scrollControl";
 
 export function OverlayFader() {
   useEffect(() => {
@@ -44,8 +44,7 @@ export function OverlayFader() {
       const index = panels.indexOf(panel);
       const { activeStop, stopWeight } = useDriveStore.getState();
       if (index < 0 || (activeStop === panel.dataset.stopPanel && stopWeight === 1)) return;
-      const limit = document.documentElement.scrollHeight - window.innerHeight;
-      window.scrollTo({ top: driveMap.pForStop(index) * limit, behavior: "instant" });
+      scrollToStop(index, { immediate: true });
     };
     document.addEventListener("focusin", onFocusIn);
 
