@@ -47,18 +47,20 @@ export function StopOverlays() {
                 data-stop-panel={stop.id}
                 className="pointer-events-auto w-full max-w-md rounded-lg bg-paper p-5 text-ink shadow-lg will-change-[opacity,transform]"
               >
-                <p className="text-sm font-medium text-ink-soft">{stop.kicker}</p>
-                <Heading id={headingId} className="mt-1 text-2xl leading-tight font-semibold">
+                <p className="font-hud text-kicker font-semibold tracking-wide text-ink-soft">
+                  {stop.kicker}
+                </p>
+                <Heading id={headingId} className="mt-1 text-h2 font-semibold">
                   {stop.title}
                 </Heading>
-                <p className="mt-3 leading-relaxed">{stop.body}</p>
+                <p className="mt-3 text-body">{stop.body}</p>
                 {stop.links && stop.links.length > 0 && (
                   <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2">
                     {stop.links.map((link) => (
                       <li key={link.href}>
                         <a
                           href={link.href}
-                          className="rounded-sm font-medium underline underline-offset-4 outline-ink focus-visible:outline-2 focus-visible:outline-offset-2"
+                          className="rounded-sm font-semibold underline underline-offset-4"
                         >
                           {link.label}
                         </a>

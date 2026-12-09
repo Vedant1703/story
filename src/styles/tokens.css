@@ -1,0 +1,61 @@
+/* Design tokens (docs/CONCEPT.md §6). The same values live in src/lib/designTokens.ts for
+   JavaScript (3D palettes, /tokens page); tests/unit/designTokens.test.ts keeps them in sync.
+   Tailwind v4 reads the @theme block: bg-paper, text-ink, font-display, text-h2, ... */
+
+@theme static {
+  /* UI colours: constant across the drive */
+  --color-paper: #f6efe3;
+  --color-ink: #1f1a17;
+  --color-ink-soft: #6b625b;
+  --color-milestone: #f5c518;
+  --color-asphalt: #3a3a3c;
+  --color-sign: #1e5b3a;
+  --color-sign-text: #ffffff;
+
+  /* Fonts: next/font variables set on <html> in app/layout.tsx (src/styles/fonts.ts) */
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-hud: var(--font-overpass), ui-sans-serif, system-ui, sans-serif;
+
+  /* Type scale: fluid between 360 px and 1280 px viewports */
+  --text-display: clamp(2.5rem, 1.7174rem + 3.4783vw, 4.5rem);
+  --text-display--line-height: 1.02;
+  --text-h1: clamp(2rem, 1.6087rem + 1.7391vw, 3rem);
+  --text-h1--line-height: 1.08;
+  --text-h2: clamp(1.5rem, 1.3043rem + 0.8696vw, 2rem);
+  --text-h2--line-height: 1.15;
+  --text-h3: clamp(1.25rem, 1.1522rem + 0.4348vw, 1.5rem);
+  --text-h3--line-height: 1.25;
+  --text-body: clamp(1rem, 0.9511rem + 0.2174vw, 1.125rem);
+  --text-body--line-height: 1.55;
+  --text-small: clamp(0.875rem, 0.8505rem + 0.1087vw, 0.9375rem);
+  --text-small--line-height: 1.5;
+  --text-kicker: clamp(0.8125rem, 0.788rem + 0.1087vw, 0.875rem);
+  --text-kicker--line-height: 1.3;
+  --text-hud: clamp(0.75rem, 0.7255rem + 0.1087vw, 0.8125rem);
+  --text-hud--line-height: 1.2;
+}
+
+/* Scene palettes by time of day (blended by scroll position in the 3D world, FR-D5) */
+:root {
+  --dawn-sky-top: #2b2d5c;
+  --dawn-sky-horizon: #f6b9a4;
+  --dawn-land-1: #c98b7b;
+  --dawn-land-2: #8e6a73;
+  --dawn-accent: #f6c9b8;
+  --noon-sky-top: #7fb9e6;
+  --noon-sky-horizon: #ddeff5;
+  --noon-land-1: #2f5d50;
+  --noon-land-2: #9dbf7a;
+  --noon-accent: #d8443a;
+  --golden-sky-top: #e9774a;
+  --golden-sky-horizon: #f7d08a;
+  --golden-land-1: #a8553d;
+  --golden-land-2: #6b4e45;
+  --golden-accent: #f2a541;
+  --night-sky-top: #0e1330;
+  --night-sky-horizon: #2b3a67;
+  --night-land-1: #dce3f0;
+  --night-land-2: #1b2340;
+  --night-accent: #ff8a3d;
+}

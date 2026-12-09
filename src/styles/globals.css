@@ -1,9 +1,26 @@
 @import "tailwindcss";
+@import "./tokens.css";
 
-/* Design tokens (src/styles/tokens.css) and fonts arrive in T0.3. Until then, the three panel
-   colours the stop overlays need (docs/CONCEPT.md §5, UI tokens) live here; T0.3 moves them. */
-@theme {
-  --color-paper: #f6efe3;
-  --color-ink: #1f1a17;
-  --color-ink-soft: #6b625b;
+@layer base {
+  html {
+    font-family: var(--font-body);
+    color: var(--color-ink);
+    background: var(--color-paper);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  /* One focus ring everywhere (NFR-A2): a --milestone ring with an ink inner edge, so it shows
+     on paper (where yellow alone is too faint, 1.6:1) and on the dark sky and asphalt alike. */
+  :focus-visible {
+    outline: 3px solid var(--color-milestone);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-ink);
+  }
 }
