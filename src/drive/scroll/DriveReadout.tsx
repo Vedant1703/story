@@ -1,10 +1,11 @@
 "use client";
 
-// Temporary text readout of the drive store for the /drive preview (replaced by the ?debug
-// panel in T1.7). It subscribes outside React and writes textContent, so it costs no React
-// renders per frame. data-* attributes give E2E tests exact values.
+// Text readout of the drive store. Hidden unless ?debug is on (the leva panel then shows the
+// same values); its data-* attributes always give E2E tests exact values. It subscribes outside
+// React and writes textContent, so it costs no React renders per frame.
 import { stops } from "#content";
 import { useEffect, useRef } from "react";
+import { isDebugEnabled } from "@/src/lib/debug";
 import { useDriveStore } from "@/src/store/drive";
 
 const STOP_NAME_WIDTH = Math.max(...stops.map((s) => s.id.length));
@@ -15,6 +16,7 @@ export function DriveReadout() {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    el.hidden = !isDebugEnabled(window.location.search);
     const render = () => {
       const s = useDriveStore.getState();
       el.dataset.p = String(s.p);
@@ -37,6 +39,7 @@ export function DriveReadout() {
   return (
     <output
       ref={ref}
+      hidden
       data-testid="drive-readout"
       className="fixed inset-x-2 bottom-2 rounded bg-neutral-900/85 px-3 py-2 font-mono text-xs whitespace-pre-wrap text-white tabular-nums sm:inset-x-auto sm:right-4 sm:bottom-4 sm:whitespace-pre"
     />

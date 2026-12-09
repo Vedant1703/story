@@ -5,8 +5,7 @@ import { createDriveMap } from "@/src/lib/driveMap";
 
 /** Scroll length per stop, in viewport heights (9 stops -> 9 screens). Tune in T1.7. */
 export const SCROLL_VH_PER_STOP = 100;
-/** How quickly the car catches up with the scroll, in seconds. Tune in T1.7. */
-export const FOLLOW_SMOOTH_TIME = 0.35;
+// Drive feel (follow smoothing, ease, Lenis speeds) is tunable live: see src/store/tuning.ts.
 
 /** Scroll progress -> road position, park zones and stop weights for the real content. */
 export const driveMap = createDriveMap(stops);

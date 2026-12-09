@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { site } from "#content";
 import { DriveReadout } from "@/src/drive/scroll/DriveReadout";
+import { DebugLoader } from "@/src/drive/debug/DebugLoader";
 import { DriveNav } from "@/src/drive/scroll/DriveNav";
 import { ScrollDriver } from "@/src/drive/scroll/ScrollDriver";
 import { StopOverlays } from "@/src/drive/stops/StopOverlays";
@@ -23,6 +24,7 @@ export default function DrivePreview() {
       <ScrollDriver />
       <StopOverlays />
       <DriveNav />
+      <DebugLoader />
       <DriveReadout />
     </main>
   );
