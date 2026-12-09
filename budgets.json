@@ -1,0 +1,6 @@
+{
+  "$comment": "JS budgets checked by `pnpm budget` after `pnpm build` (T0.8). firstLoadKb: NFR-P2 (JS before the 3D world, gzip). maxChunkKb: NFR-P3 (nothing over 500 kB in one request). Per-route overrides go in routes.",
+  "firstLoadKb": 150,
+  "routes": {},
+  "maxChunkKb": 500
+}

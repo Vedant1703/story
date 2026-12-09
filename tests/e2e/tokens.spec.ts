@@ -1,4 +1,3 @@
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { SCENE_PALETTES, TIMES_OF_DAY, TYPE_SCALE, UI_COLORS } from "@/src/lib/designTokens";
 
@@ -44,11 +43,4 @@ test("the fonts load: display headings use Bricolage Grotesque, body text Figtre
       [...document.fonts].some((f) => /Bricolage/.test(f.family) && f.status === "loaded"),
     ),
   ).toBe(true);
-});
-
-test("the token page has no serious or critical axe violations", async ({ page }) => {
-  await page.goto("/tokens");
-  const results = await new AxeBuilder({ page }).analyze();
-  const bad = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
-  expect(bad.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
 });

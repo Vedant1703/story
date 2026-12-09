@@ -37,7 +37,7 @@ jobs:
   e2e:
     name: e2e
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -50,8 +50,15 @@ jobs:
         run: pnpm exec playwright install --with-deps chromium
       - name: Build
         run: pnpm build
-      - name: E2E tests
+      # Budgets (T0.8) run in this job because it already has the production build; failing any
+      # of them fails the required "e2e" check.
+      - name: JS budgets (budgets.json)
+        run: pnpm budget
+      - name: E2E tests (includes axe on every page)
         run: pnpm test:e2e
+      - name: Lighthouse (lighthouserc.json)
+        # Pinned and run with dlx so its large dependency tree stays out of the lockfile.
+        run: pnpm dlx @lhci/cli@0.16.1 autorun
       - name: Upload Playwright report
         if: failure()
         uses: actions/upload-artifact@v7
@@ -59,3 +66,11 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 7
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci/reports/
+          retention-days: 14
+          if-no-files-found: ignore

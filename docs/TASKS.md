@@ -32,7 +32,7 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[!]` blocked (note why
 | [ ] T0.5 | Shared UI: Header, Footer, Button, Card, Postcard shell | T0.3 | 4 | Components keyboard-accessible, axe clean |
 | [ ] T0.6 | `/highway` recruiter page with real content and resume PDF; print styles | T0.4, T0.5 | 4 | Readable in under 2 minutes; prints on 2 pages |
 | [ ] T0.7 | SEO base: metadata, sitemap, robots, JSON-LD (Person, WebSite) | T0.6 | 2 | Rich-results test passes |
-| [ ] T0.8 | Lighthouse CI, bundle-size budget, axe in CI | T0.2 | 3 | CI fails when a budget is broken |
+| [x] T0.8 | Lighthouse CI, bundle-size budget, axe in CI | T0.2 | 3 | CI fails when a budget is broken |
 
 ### E1 · Drive core (no real 3D yet)
 
@@ -150,3 +150,4 @@ T0.1 > T1.1 > T1.4 > T2.1 > T2.2 > T2.9 > T2.11 > stops (E3) > T7.1 > T7.2 > T8.
 | 2026-12-08 | T1.6 | (this commit) | src/lib/stopNav.ts (tested) + DriveNav: arrows/Page keys/Home/End drive stop to stop (presses queue during a glide; focus moves to the stop's panel), /drive#stop-05 opens the dhaba, hash follows the car via replaceState, scroll position kept in history.state so Back/reload restore it. Programmatic moves go through Lenis (scrollControl.ts). E2E 38/38 dev + prod. /drive 138.9 kB |
 | 2026-12-08 | T1.7 | (this commit) | ?debug lazy-loads a leva panel (own chunk, never in first load): live p, t, stop+weight, visited, velocity and fps graphs, tier; "Feel" knobs (follow smoothing, stop ease, Lenis smoothing, wheel/touch speed) drive the scroll layer live via src/store/tuning.ts, with "copy values" and reset. Readout hidden unless ?debug. E2E: no leva code without the flag (prod build), follow=0 makes the car keep up. /drive 139.9 kB |
 | 2026-12-09 | T0.3 | (this commit) | Tokens: src/lib/designTokens.ts (UI colours, 4 scene palettes, fluid type scale) mirrored in src/styles/tokens.css (`@theme static`), kept in sync by a unit test; WCAG contrast lib + tests (all UI text pairs AA; focus ring = milestone outline with ink edge). Fonts via next/font: Bricolage Grotesque, Figtree (stands in for Satoshi: its licence forbids files in a public repo), Overpass. /tokens page (noindex). Stop panels use the tokens |
+| 2026-12-09 | T0.8 | (this commit) | `pnpm budget` (scripts/check-bundle.ts + tested src/lib/bundleBudget.ts) fails CI when a page's first-load JS is over budgets.json (150 kB, NFR-P2) or any chunk is over 500 kB (NFR-P3); shown failing at a 135 kB budget. Lighthouse CI (lighthouserc.json, pinned via dlx): a11y 100, best practices 100, CLS ≤ 0.01 are errors, SEO 100 on /, perf ≥ 90 and LCP < 2 s warn. Local: 100/100/100 on all pages, LCP 0.8 s. axe on every route (a11y.spec.ts). Placeholder app/icon.svg fixes the favicon 404 |

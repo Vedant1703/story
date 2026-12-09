@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Placeholder icon (final icons in T6.5): a milestone stone, colours from tokens.css. -->
+  <path d="M7 30V14a9 9 0 0 1 18 0v16z" fill="#F6EFE3" stroke="#1F1A17" stroke-width="2"/>
+  <path d="M8 14a8 8 0 0 1 16 0v1H8z" fill="#F5C518"/>
+  <path d="M11 22h10M11 26h7" stroke="#1F1A17" stroke-width="2" stroke-linecap="round"/>
+</svg>

@@ -20,3 +20,4 @@ README.md
 playwright-report/
 test-results/
 blob-report/
+.lighthouseci/
