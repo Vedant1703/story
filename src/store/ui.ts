@@ -5,14 +5,16 @@ import { isLowerTier, type Tier } from "@/src/lib/tier";
 export interface UiState {
   /** Rendering tier; null until detected (T2.1). */
   tier: Tier | null;
+  /** The tier was forced with ?tier=: the frame-rate monitor leaves it alone. */
+  tierForced: boolean;
   mapOpen: boolean;
   /** Id of the open fact card (milestone stone, town interest), if any. */
   openCard: string | null;
 }
 
 export interface UiActions {
-  /** Initial detection or a `?tier=` override: sets any tier. */
-  setTier(tier: Tier): void;
+  /** Initial detection or a `?tier=` override (forced): sets any tier. */
+  setTier(tier: Tier, forced?: boolean): void;
   /** Runtime monitor (FR-T2): only ever lowers the tier, never raises it. */
   downgradeTier(tier: Tier): void;
   setMapOpen(open: boolean): void;
@@ -23,9 +25,10 @@ export interface UiActions {
 
 export const useUiStore = create<UiState & UiActions>()((set, get) => ({
   tier: null,
+  tierForced: false,
   mapOpen: false,
   openCard: null,
-  setTier: (tier) => set({ tier }),
+  setTier: (tier, forced = false) => set({ tier, tierForced: forced }),
   downgradeTier(tier) {
     const current = get().tier;
     if (current === null || isLowerTier(tier, current)) set({ tier });

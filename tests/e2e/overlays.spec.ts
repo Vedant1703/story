@@ -61,13 +61,12 @@ test.describe("stop overlays", () => {
 
     for (let i = 0; i < stops.length; i++) {
       await scrollToProgress(page, map.pForStop(i));
-      await expect.poll(() => opacity(page, i), { timeout: 10_000 }).toBe(1);
+      // Only this panel shows (polling all of them: before the fader first runs, the
+      // server-rendered panels are all visible, so "panel i is at 1" alone proves nothing).
+      await expectOnlyPanel(page, i);
       await expect(panel(page, i)).toContainText(stops[i]!.title);
       await expect(panel(page, i)).toContainText(stops[i]!.body);
       expect(await inViewport(page, i)).toBe(true);
-      for (let j = 0; j < stops.length; j++) {
-        if (j !== i) expect(await opacity(page, j), `panel ${j} at stop ${i}`).toBe(0);
-      }
       // The page opens on ignition, so its heading (not the live region) introduces it.
       if (i > 0) await expect(announcer).toHaveText(announcement(i), { timeout: 5_000 });
     }
