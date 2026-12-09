@@ -77,3 +77,24 @@ test("the tier stays put through a long drive (no false downgrades)", async ({ p
   await expect(world(page)).toHaveAttribute("data-tier", "high");
   await expect(page.locator("canvas")).toHaveCount(1);
 });
+
+test("drives from dawn to night at High with the sky shader, without errors (T2.4)", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+  await page.goto("/drive?tier=high");
+  await expect(page.locator("[data-testid=world-canvas] canvas")).toHaveCount(1, {
+    timeout: 20_000,
+  });
+  for (let i = 0; i < 8; i++) {
+    await page.keyboard.press("ArrowDown");
+    await page.waitForTimeout(400);
+  }
+  await expect(page.getByTestId("drive-readout")).toHaveAttribute("data-stop", "summit", {
+    timeout: 15_000,
+  });
+  await expect(world(page)).toHaveAttribute("data-tier", "high");
+  expect(errors).toEqual([]);
+});

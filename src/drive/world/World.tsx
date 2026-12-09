@@ -51,6 +51,8 @@ export default function World() {
   return (
     <div ref={wrapper} className="fixed inset-0 -z-10" data-testid="world-canvas">
       <Canvas
+        // flat: no tone mapping, so the palette colours render as designed (poster look).
+        flat
         dpr={[1, settings.maxDpr]}
         shadows={settings.shadows}
         gl={{ antialias, powerPreference: "high-performance" }}

@@ -22,6 +22,7 @@ open http://localhost:3000/drive#stop-05  # deep link to the dhaba
 | T1.6 Keyboard and deep links | Arrows / Page Up-Down / Home / End drive stop to stop; `#stop-05` opens the dhaba; Back and reload restore the position | `f406ec7` |
 | T1.7 Debug panel | `?debug` shows live values and the "Feel" knobs; "copy values" puts them on the clipboard | `8f60b8e` |
 | T0.3 Design tokens | Colours, the 4 time-of-day palettes and a fluid type scale in `tokens.css` + `designTokens.ts`; real fonts; `/tokens` shows them all | `7ab9b6b` |
+| T2.1 3D canvas and tiers | A placeholder 3D world behind the panels (ground, the real road, a box car, chase camera); tier detection with `?tier=high\|medium\|low\|lite`; frame drops step the tier down; a lost GPU context or any 3D error falls back to Lite | `6104f80` |
 | T0.8 CI budgets | CI now fails on: first-load JS > 150 kB, a chunk > 500 kB, Lighthouse a11y/best-practices < 100, CLS > 0.01, SEO < 100 on `/`, any serious axe issue | `54602b7` |
 
 ## Things that need your eye
@@ -31,7 +32,10 @@ open http://localhost:3000/drive#stop-05  # deep link to the dhaba
    shipped defaults live in `src/store/tuning.ts` (`TUNING_DEFAULTS`).
 2. **Panel look.** The stop panels are plain paper cards with system fonts until the design tokens and
    fonts land (T0.3).
-3. **The announcement wording** in `content/site.yaml` (`drive.announceStop`).
+3. **The placeholder 3D world** (`/drive`, or `/drive?tier=high` to force it): ground, the road
+   from `content/route.yaml`, a box car and a chase camera. It's a grey box by design (M2); the
+   real terrain, road ribbon, sky, car and camera rig are T2.2–T2.11.
+4. **The announcement wording** in `content/site.yaml` (`drive.announceStop`).
 
 ## Decisions I made for you
 
@@ -58,6 +62,20 @@ open http://localhost:3000/drive#stop-05  # deep link to the dhaba
 - **The text readout** at the bottom right is now hidden unless `?debug` is on.
 
 ## Bugs found and fixed along the way
+
+- **The 3D world fell back to Lite on a healthy machine** (T2.1, caught in the browser before
+  committing). Three things stacked up: drei's `onFallback` downgraded on harmless fps flip-flops at
+  64 fps; each downgrade re-created the canvas; and R3F's own deliberate context loss while disposing
+  the old canvas looked like a GPU crash, so it dropped straight to Lite. Now only a sustained drop
+  below 45 fps (28 on Low) steps down, the canvas is never re-created, and only a real context loss
+  counts.
+- **A lost GPU context crashed the whole page** on the mobile project in production ("This page
+  couldn't load"): R3F tried to build a new renderer on the dead context. Added an error boundary
+  around the 3D world (any 3D error -> Lite, page keeps working) and a context-loss listener that
+  doesn't depend on R3F's lifecycle.
+- **/drive Lighthouse performance dropped to 73** once the 3D world arrived. The cause was my tier
+  detection creating a WebGL context during hydration: a 1.5 s long task. It now runs after load
+  at an idle moment: back to 98.
 
 - **Keyboard "next" from the top of the page stayed at Ignition.** The car is parked at Ignition but
   before the middle of its park zone, so "the first stop ahead" was Ignition itself. Now anywhere in a

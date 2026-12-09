@@ -1,29 +1,27 @@
 "use client";
 
-// Placeholder world for the drive skeleton (T2.1, milestone M2): flat ground, the real road from
-// content/route.yaml as a tube, a box car that follows the drive store's t, and a simple chase
-// camera. Terrain (T2.2), the road ribbon (T2.3), sky (T2.4), the car (T2.9) and the camera rig
-// (T2.11) replace these pieces one by one.
+// Placeholder world for the drive skeleton (milestone M2): flat ground, the real road from
+// content/route.yaml as a tube, a box car that follows the drive store's t, a simple chase camera,
+// and the time-of-day sky and light (T2.4). Terrain (T2.2), the road ribbon (T2.3), the car (T2.9)
+// and the camera rig (T2.11) replace the placeholder pieces one by one.
 //
 // Per-frame code reads the drive store with getState() and reuses vectors (CLAUDE.md rules 5, 9).
 import { route as routeContent } from "#content";
-import { useFrame, useThree } from "@react-three/fiber";
+import { useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import {
   BoxGeometry,
   CatmullRomCurve3,
-  Color,
-  Fog,
   type Group,
   PlaneGeometry,
   TubeGeometry,
   Vector3,
 } from "three";
-import { SCENE_PALETTES } from "@/src/lib/designTokens";
 import { createRoute } from "@/src/lib/route";
 import { damp } from "@/src/lib/smoothing";
 import { useDriveStore } from "@/src/store/drive";
 import { createMaterial } from "./materials";
+import { SkyAndLight } from "./Sky";
 
 const points = routeContent.points.map((p) => p.at);
 const road = createRoute(points);
@@ -34,22 +32,9 @@ const CHASE_UP = 7;
 const CHASE_SMOOTH = 0.25;
 
 export function Scene() {
-  const get = useThree((s) => s.get);
-  useEffect(() => {
-    const { scene } = get();
-    const sky = new Color(SCENE_PALETTES.noon.skyHorizon);
-    scene.background = sky;
-    scene.fog = new Fog(sky, 300, 1800);
-    return () => {
-      scene.background = null;
-      scene.fog = null;
-    };
-  }, [get]);
-
   return (
     <>
-      <hemisphereLight args={[SCENE_PALETTES.noon.skyTop, SCENE_PALETTES.noon.land[0], 1.2]} />
-      <directionalLight position={[200, 400, 300]} intensity={1.6} />
+      <SkyAndLight />
       <Ground />
       <Road />
       <Car />
