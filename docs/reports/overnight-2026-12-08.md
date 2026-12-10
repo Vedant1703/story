@@ -23,6 +23,7 @@ open http://localhost:3000/drive#stop-05  # deep link to the dhaba
 | T1.7 Debug panel | `?debug` shows live values and the "Feel" knobs; "copy values" puts them on the clipboard | `8f60b8e` |
 | T0.3 Design tokens | Colours, the 4 time-of-day palettes and a fluid type scale in `tokens.css` + `designTokens.ts`; real fonts; `/tokens` shows them all | `7ab9b6b` |
 | T2.1 3D canvas and tiers | A placeholder 3D world behind the panels (ground, the real road, a box car, chase camera); tier detection with `?tier=high\|medium\|low\|lite`; frame drops step the tier down; a lost GPU context or any 3D error falls back to Lite | `6104f80` |
+| T2.4 Time of day | Sky shader (gradient, sun disc, stars at night), fog, sun and fill light blend dawn → noon → golden hour → night along the road; keyframes follow each stop's `timeOfDay` in `stops.yaml` | `26e7c7d` |
 | T0.8 CI budgets | CI now fails on: first-load JS > 150 kB, a chunk > 500 kB, Lighthouse a11y/best-practices < 100, CLS > 0.01, SEO < 100 on `/`, any serious axe issue | `54602b7` |
 
 ## Things that need your eye
@@ -35,7 +36,11 @@ open http://localhost:3000/drive#stop-05  # deep link to the dhaba
 3. **The placeholder 3D world** (`/drive`, or `/drive?tier=high` to force it): ground, the road
    from `content/route.yaml`, a box car and a chase camera. It's a grey box by design (M2); the
    real terrain, road ribbon, sky, car and camera rig are T2.2–T2.11.
-4. **The announcement wording** in `content/site.yaml` (`drive.announceStop`).
+4. **Lighting keyframes** in `src/drive/world/lighting.ts`: sky and ground colours come from your
+   palettes, but sun angles, intensities and fog densities are my first guesses. I raised the fill
+   light at dawn, golden hour and night because the flat (poster) rendering looked too gloomy.
+   Compare `/drive?tier=high#stop-01`, `#stop-04`, `#stop-07` and `#stop-08`.
+5. **The announcement wording** in `content/site.yaml` (`drive.announceStop`).
 
 ## Decisions I made for you
 

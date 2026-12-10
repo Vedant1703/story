@@ -4,13 +4,15 @@
 import { Color, MeshLambertMaterial, type Material } from "three";
 import { SCENE_PALETTES, UI_COLORS } from "@/src/lib/designTokens";
 
-export type MaterialKind = "ground" | "road" | "car" | "carTrim";
+export type MaterialKind = "ground" | "road" | "car" | "carTrim" | "wheel" | "exhaust";
 
 const COLORS: Record<MaterialKind, string> = {
   ground: SCENE_PALETTES.noon.land[1],
   road: UI_COLORS.asphalt,
   car: SCENE_PALETTES.noon.accent,
   carTrim: UI_COLORS.ink,
+  wheel: UI_COLORS.asphalt,
+  exhaust: UI_COLORS.paper,
 };
 
 /** A new material of the given kind. The caller owns it and disposes it on unmount. */
