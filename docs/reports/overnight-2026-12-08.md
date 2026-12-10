@@ -11,7 +11,7 @@ Before each push, a task had to pass all of these:
 - the JS budget
 - the full E2E suite against the production build, at desktop width and at 390 px
 
-GitHub CI was green for every push. The last one, T2.9, was still queued when I wrote this.
+GitHub CI was green for every push.
 
 Totals: 172 unit tests and 70 E2E tests.
 
