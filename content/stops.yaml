@@ -1,8 +1,12 @@
 # The nine stops, bottom to top (SRS 3.2, copy drafts from docs/CONCEPT.md §4).
 # Each stop sits on a road control point (`anchor` = a point id in route.yaml); the build works
 # out its road fraction t from that. Ignition is the start, stops 01-07 sit on hairpins 1-7, the
-# summit is the end. dwell and camera are placeholders (camera framings come in T2.11);
-# timeOfDay is a first guess for T2.4.
+# summit is the end. dwell is a placeholder; timeOfDay sets the light (T2.4).
+#
+# camera: where the camera sits when parked at the stop (T2.11), in the CAR's frame, in metres:
+#   +z = ahead of the car, +y = up, +x = the car's LEFT. offset is the camera position, lookAt
+#   the point it looks at. The rig blends from the chase view ([0, 4, -9] looking at [0, 1.2, 0])
+#   to this framing as the car parks. These are first guesses for Vedant to judge.
 
 - id: ignition
   index: 0
@@ -12,7 +16,7 @@
   kicker: Stop 00 · Ignition
   title: Vedant Kulkarni. Let's take a drive.
   body: Frontend and systems engineer. Mountain person. Occasional tabla player.
-  camera: { offset: [0, 4, -9], lookAt: [0, 1.2, 0] }
+  camera: { offset: [4, 2.2, 8], lookAt: [0, 1, 0] }
   links:
     - { label: Take the highway (2-min version), href: /highway }
 
@@ -24,7 +28,7 @@
   kicker: Stop 01 · Learner's road
   title: SlayerConnect
   body: "SlayerConnect — my first themed UI: a Demon Slayer-styled developer search, plain HTML, CSS and JS."
-  camera: { offset: [0, 4, -9], lookAt: [0, 1.2, 0] }
+  camera: { offset: [7, 3, -4], lookAt: [0, 1.2, 2] }
   links:
     - { label: GitHub, href: "https://github.com/Vedant1703/Slayerconnect" }
     - { label: Live site, href: "https://slayerconnect.vercel.app" }
@@ -37,7 +41,7 @@
   kicker: Stop 02 · The town
   title: About me
   body: CS and Business at IIIT Lucknow. I like to take the wheel. I can drive solo. Road trips with a team are never boring.
-  camera: { offset: [0, 4, -9], lookAt: [0, 1.2, 0] }
+  camera: { offset: [-6, 5, -8], lookAt: [0, 1.5, 4] }
 
 - id: checkpoint
   index: 3
@@ -47,7 +51,7 @@
   kicker: Stop 03 · Checkpoint
   title: Sentinel
   body: Distributed rate limiter in Go. 50,000+ requests per second per node at 2 ms p99. Fails open when Redis is down.
-  camera: { offset: [0, 4, -9], lookAt: [0, 1.2, 0] }
+  camera: { offset: [5, 3, 9], lookAt: [0, 1.2, 0] }
   projectSlug: sentinel
 
 - id: crossroads
@@ -58,7 +62,7 @@
   kicker: Stop 04 · Crossroads
   title: Opensource Compass
   body: Five Go microservices that score GitHub repos 0–100 for first-time contributors. I led development at a college FOSS event with 10+ contributors. I teach MERN to 180+ students at Axios.
-  camera: { offset: [0, 4, -9], lookAt: [0, 1.2, 0] }
+  camera: { offset: [-8, 6, -6], lookAt: [0, 1.2, 3] }
   projectSlug: compass
 
 - id: dhaba
@@ -69,7 +73,7 @@
   kicker: Stop 05 · The dhaba
   title: BawarchiAI
   body: "A zero-waste canteen planner (team project): forecast what will be eaten, route the rest to NGOs. Technology I care about most is the kind that feeds someone."
-  camera: { offset: [0, 4, -9], lookAt: [0, 1.2, 0] }
+  camera: { offset: [8, 3.5, 2], lookAt: [0, 1.2, 0] }
   projectSlug: bawarchi
   links:
     - { label: GitHub, href: "https://github.com/Vedant1703/BAWARCHI.AI" }
@@ -83,7 +87,7 @@
   kicker: Stop 06 · Toll plaza
   title: CashPilot AI
   body: Receivables and payments on PayPal Invoicing. Money is never charged twice. 599 tests · 18 E2E · WCAG checked · 360 px.
-  camera: { offset: [0, 4, -9], lookAt: [0, 1.2, 0] }
+  camera: { offset: [-4, 2.5, 9], lookAt: [0, 1.2, 0] }
   projectSlug: cashpilot
 
 - id: rally
@@ -94,7 +98,7 @@
   kicker: Stop 07 · Rally stage
   title: Hackathons and contests
   body: DevMatrix — 1st (CampusEx). Reckon 7.0 — 1st. Flipkart GRiD — semifinal. LeetCode peak 1858 (Knight, top 6.04%). Codeforces peak 1417 (Specialist).
-  camera: { offset: [0, 4, -9], lookAt: [0, 1.2, 0] }
+  camera: { offset: [0, 9, -12], lookAt: [0, 1, 6] }
   projectSlug: campusex
 
 - id: summit
@@ -105,7 +109,7 @@
   kicker: Stop 08 · Summit camp
   title: Wish you were here.
   body: The road keeps going. Want to drive the next stretch together?
-  camera: { offset: [0, 4, -9], lookAt: [0, 1.2, 0] }
+  camera: { offset: [6, 4, 10], lookAt: [0, 1.5, 0] }
   links:
     - { label: GitHub, href: "https://github.com/Vedant1703" }
     - { label: Email, href: "mailto:vedantkulkarni1703@gmail.com" }

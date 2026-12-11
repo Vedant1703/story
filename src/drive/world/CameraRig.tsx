@@ -1,41 +1,55 @@
 "use client";
 
-// Chase camera (placeholder until T2.11): behind and above the car, damped, looking just above
-// it. Runs after <Car> each frame (mount order) and reads the car's shared pose.
+// Connects the pure camera rig (src/lib/cameraRig.ts) to the scene (T2.11): chase with hairpin
+// swing, blending into each stop's framing from content/stops.yaml by the stop weight. Runs after
+// <Car> each frame (mount order) and reads the car's shared pose. No React renders per frame.
+import { stops } from "#content";
 import { useFrame } from "@react-three/fiber";
-import { useRef } from "react";
-import { Vector3 } from "three";
-import { damp } from "@/src/lib/smoothing";
+import { useEffect, useRef } from "react";
+import type { PerspectiveCamera } from "three";
+import { createCameraRig, type Framing } from "@/src/lib/cameraRig";
+import { useDriveStore } from "@/src/store/drive";
 import { carMotion } from "./Car";
 
-const CHASE_BACK = 12;
-const CHASE_UP = 6;
-const LOOK_UP = 1.2 + 3; // SRS 4.6: car + 1.2 m (the road top is 3 m above the centre line)
-const SMOOTH = 0.25;
+/** The road surface sits this far above the centre line (placeholder 3 m road tube). */
+const ROAD_TOP = 3;
+/** A frame-to-frame move bigger than this is a cut (not a drive): skip the smoothing. */
+const CUT_DISTANCE = 200;
 
-const v = { target: new Vector3(), look: new Vector3(), lookAt: new Vector3() };
+const framings = new Map<string, Framing>(stops.map((s) => [s.id, s.camera]));
+const rig = createCameraRig();
+const car = {
+  position: carMotion.pose.position.clone(),
+  forward: carMotion.pose.forward,
+  curvature: 0,
+};
 
 export function CameraRig() {
-  const placed = useRef(false);
-  useFrame(({ camera }, delta) => {
+  const reducedMotion = useRef(false);
+  useEffect(() => {
+    reducedMotion.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    rig.reset(); // a new canvas starts with a cut
+  }, []);
+
+  useFrame(({ camera, size }, delta) => {
     const pose = carMotion.pose;
-    v.look.copy(pose.position);
-    v.look.y += LOOK_UP;
-    v.target.copy(v.look).addScaledVector(pose.forward, -CHASE_BACK);
-    v.target.y += CHASE_UP;
-    if (!placed.current) {
-      camera.position.copy(v.target);
-      v.lookAt.copy(v.look);
-      placed.current = true;
+    if (car.position.distanceTo(pose.position) > CUT_DISTANCE) rig.reset();
+    car.position.copy(pose.position);
+    car.position.y += ROAD_TOP;
+    car.curvature = pose.curvature;
+
+    const { activeStop, stopWeight } = useDriveStore.getState();
+    const framing = activeStop ? (framings.get(activeStop) ?? null) : null;
+    const aspect = size.width / Math.max(1, size.height);
+    const shot = rig.step(car, framing, stopWeight, aspect, delta, reducedMotion.current);
+
+    camera.position.copy(shot.position);
+    camera.lookAt(shot.lookAt);
+    const lens = camera as PerspectiveCamera;
+    if (lens.isPerspectiveCamera && Math.abs(lens.fov - shot.fov) > 0.01) {
+      lens.fov = shot.fov;
+      lens.updateProjectionMatrix();
     }
-    const k = 1 - Math.exp(-delta / SMOOTH);
-    camera.position.lerp(v.target, k);
-    v.lookAt.set(
-      damp(v.lookAt.x, v.look.x, SMOOTH, delta),
-      damp(v.lookAt.y, v.look.y, SMOOTH, delta),
-      damp(v.lookAt.z, v.look.z, SMOOTH, delta),
-    );
-    camera.lookAt(v.lookAt);
   });
   return null;
 }

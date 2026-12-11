@@ -36,6 +36,8 @@ export interface CarPose {
   wheelAngle: number;
   /** Speed along the road, m/s (signed: negative when reversing down). */
   speed: number;
+  /** Signed road curvature at the car, 1/m: positive bends left. */
+  curvature: number;
 }
 
 export function createCarMotion(route: Route) {
@@ -47,6 +49,7 @@ export function createCarMotion(route: Route) {
     bob: 0,
     wheelAngle: 0,
     speed: 0,
+    curvature: 0,
   };
   const back = new Vector3();
   const ahead = new Vector3();
@@ -82,6 +85,7 @@ export function createCarMotion(route: Route) {
       route.tangentAt(Math.min(1, t + h), ahead);
       const turn = back.z * ahead.x - back.x * ahead.z; // sin of the yaw change (left positive)
       const curvature = Math.asin(Math.max(-1, Math.min(1, turn))) / (2 * CURVE_PROBE);
+      pose.curvature = curvature;
       const lateral = speed * speed * curvature;
       // The body leans away from the bend: a left bend rolls it to the right (positive).
       const rollTarget = clamp(lateral * ROLL_PER_ACCEL, MAX_ROLL);
