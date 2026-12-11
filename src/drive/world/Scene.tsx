@@ -1,20 +1,17 @@
 "use client";
 
-// Placeholder world for the drive skeleton (milestone M2): flat ground, the real road from
-// content/route.yaml as a tube, a box car that follows the drive store's t, a simple chase camera,
-// and the time-of-day sky and light (T2.4). Terrain (T2.2), the road ribbon (T2.3), the car (T2.9)
-// and the camera rig (T2.11) replace the placeholder pieces one by one.
+// The world for the drive skeleton (milestone M2): flat placeholder ground (terrain is T2.2), the
+// road ribbon with lines and parapets (T2.3), the car (T2.9), the camera rig (T2.11) and the
+// time-of-day sky and light (T2.4).
 //
 // Per-frame code reads the drive store with getState() and reuses vectors (CLAUDE.md rules 5, 9).
-import { route as routeContent } from "#content";
 import { useEffect, useMemo } from "react";
-import { CatmullRomCurve3, PlaneGeometry, TubeGeometry, Vector3 } from "three";
+import { PlaneGeometry } from "three";
 import { createMaterial } from "./materials";
 import { CameraRig } from "./CameraRig";
-import { Car, road } from "./Car";
+import { Car } from "./Car";
+import { Road } from "./Road";
 import { SkyAndLight } from "./Sky";
-
-const points = routeContent.points.map((p) => p.at);
 
 export function Scene() {
   return (
@@ -44,28 +41,4 @@ function Ground() {
     [geometry, material],
   );
   return <mesh geometry={geometry} material={material} position={[0, -0.5, 0]} />;
-}
-
-function Road() {
-  const { geometry, material } = useMemo(() => {
-    const curve = new CatmullRomCurve3(
-      points.map(([x, y, z]) => new Vector3(x, y, z)),
-      false,
-      "centripetal",
-    );
-    // About one ring per 3 m of road.
-    const segments = Math.ceil(road.length / 3);
-    return {
-      geometry: new TubeGeometry(curve, segments, 3, 6, false),
-      material: createMaterial("road"),
-    };
-  }, []);
-  useEffect(
-    () => () => {
-      geometry.dispose();
-      material.dispose();
-    },
-    [geometry, material],
-  );
-  return <mesh geometry={geometry} material={material} />;
 }

@@ -11,8 +11,8 @@ import { createCameraRig, type Framing } from "@/src/lib/cameraRig";
 import { useDriveStore } from "@/src/store/drive";
 import { carMotion } from "./Car";
 
-/** The road surface sits this far above the centre line (placeholder 3 m road tube). */
-const ROAD_TOP = 3;
+/** The road ribbon is flat on the centre line; the car sits a hair above it. */
+const ROAD_TOP = 0.02;
 /** A frame-to-frame move bigger than this is a cut (not a drive): skip the smoothing. */
 const CUT_DISTANCE = 200;
 

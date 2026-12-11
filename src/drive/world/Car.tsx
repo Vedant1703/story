@@ -26,8 +26,8 @@ export const road = createRoute(routeContent.points.map((p) => p.at));
 /** The car's motion and pose, shared with the camera rig (which runs after the car each frame). */
 export const carMotion = createCarMotion(road);
 
-/** Height of the road surface above the centre line (the placeholder road is a 3 m tube). */
-const ROAD_TOP = 3;
+/** The road ribbon is flat on the centre line; lift the car a hair to avoid z-fighting. */
+const ROAD_TOP = 0.02;
 const WHEELS: readonly [number, number][] = [
   [-1.05, 1.35],
   [1.05, 1.35],
