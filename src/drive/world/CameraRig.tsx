@@ -10,6 +10,7 @@ import type { PerspectiveCamera } from "three";
 import { createCameraRig, type Framing } from "@/src/lib/cameraRig";
 import { useDriveStore } from "@/src/store/drive";
 import { carMotion } from "./Car";
+import { terrainHeight } from "./Terrain";
 
 /** The road ribbon is flat on the centre line; the car sits a hair above it. */
 const ROAD_TOP = 0.02;
@@ -41,7 +42,15 @@ export function CameraRig() {
     const { activeStop, stopWeight } = useDriveStore.getState();
     const framing = activeStop ? (framings.get(activeStop) ?? null) : null;
     const aspect = size.width / Math.max(1, size.height);
-    const shot = rig.step(car, framing, stopWeight, aspect, delta, reducedMotion.current);
+    const shot = rig.step(
+      car,
+      framing,
+      stopWeight,
+      aspect,
+      delta,
+      reducedMotion.current,
+      terrainHeight.at ?? undefined,
+    );
 
     camera.position.copy(shot.position);
     camera.lookAt(shot.lookAt);

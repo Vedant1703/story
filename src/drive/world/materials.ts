@@ -5,7 +5,8 @@ import { Color, MeshLambertMaterial, type Material } from "three";
 import { SCENE_PALETTES, UI_COLORS } from "@/src/lib/designTokens";
 import { ASPHALT_WIDTH } from "@/src/lib/roadRibbon";
 
-export type MaterialKind = "ground" | "road" | "car" | "carTrim" | "wheel" | "exhaust" | "parapet";
+export type MaterialKind =
+  "ground" | "road" | "car" | "carTrim" | "wheel" | "exhaust" | "parapet" | "terrain";
 
 const COLORS: Record<MaterialKind, string> = {
   ground: SCENE_PALETTES.noon.land[1],
@@ -15,11 +16,13 @@ const COLORS: Record<MaterialKind, string> = {
   wheel: UI_COLORS.asphalt,
   exhaust: UI_COLORS.paper,
   parapet: UI_COLORS.paper, // whitewashed stone, as on Himalayan roads
+  terrain: SCENE_PALETTES.noon.land[1],
 };
 
 /** A new material of the given kind. The caller owns it and disposes it on unmount. */
 export function createMaterial(kind: MaterialKind): Material {
   if (kind === "road") return createRoadMaterial();
+  if (kind === "terrain") return createTerrainMaterial();
   return new MeshLambertMaterial({ color: new Color(COLORS[kind]) });
 }
 
@@ -76,6 +79,53 @@ function createRoadMaterial(): Material {
           float dashOn = smoothstep(0.0, aav, along) - smoothstep(${(dash / (dash + gap)).toFixed(4)} - aav, ${(dash / (dash + gap)).toFixed(4)} + aav, along);
           float centre = (1.0 - smoothstep(${(centreLine / 2).toFixed(3)} - aa, ${(centreLine / 2).toFixed(3)} + aa, u)) * dashOn;
           diffuseColor.rgb = mix(diffuseColor.rgb, uPaint, clamp(edge + centre, 0.0, 1.0));
+        }`,
+      );
+  };
+  return material;
+}
+
+/** Terrain colour bands (SRS 4.3 "height/slope colour"): first guesses for Vedant to judge. */
+export const TERRAIN_BANDS = {
+  meadow: SCENE_PALETTES.noon.land[1],
+  pine: SCENE_PALETTES.noon.land[0],
+  rock: SCENE_PALETTES.golden.land[1],
+  snow: SCENE_PALETTES.night.land[0],
+  /** Height (m) where meadow turns to pine, and where snow starts. */
+  pineFrom: 120,
+  snowFrom: 520,
+  /** Surfaces steeper than this (normal.y below it) show rock. */
+  rockSlope: 0.78,
+} as const;
+
+/** Lambert terrain coloured by height (meadow -> pine -> snow) and slope (rock on steep faces). */
+function createTerrainMaterial(): Material {
+  const material = new MeshLambertMaterial({ color: new Color(TERRAIN_BANDS.meadow) });
+  const b = TERRAIN_BANDS;
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms.uMeadow = { value: new Color(b.meadow) };
+    shader.uniforms.uPine = { value: new Color(b.pine) };
+    shader.uniforms.uRock = { value: new Color(b.rock) };
+    shader.uniforms.uSnow = { value: new Color(b.snow) };
+    shader.vertexShader = shader.vertexShader
+      .replace("#include <common>", "#include <common>\nvarying float vHeight;\nvarying float vUp;")
+      .replace(
+        "#include <begin_vertex>",
+        "#include <begin_vertex>\nvHeight = position.y;\nvUp = normal.y;",
+      );
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        "#include <common>",
+        "#include <common>\nvarying float vHeight;\nvarying float vUp;\nuniform vec3 uMeadow;\nuniform vec3 uPine;\nuniform vec3 uRock;\nuniform vec3 uSnow;",
+      )
+      .replace(
+        "#include <color_fragment>",
+        /* glsl */ `#include <color_fragment>
+        {
+          vec3 c = mix(uMeadow, uPine, smoothstep(${(b.pineFrom - 40).toFixed(1)}, ${(b.pineFrom + 40).toFixed(1)}, vHeight));
+          c = mix(c, uRock, 1.0 - smoothstep(${(b.rockSlope - 0.06).toFixed(3)}, ${(b.rockSlope + 0.06).toFixed(3)}, vUp));
+          c = mix(c, uSnow, smoothstep(${(b.snowFrom - 30).toFixed(1)}, ${(b.snowFrom + 30).toFixed(1)}, vHeight) * smoothstep(0.55, 0.75, vUp));
+          diffuseColor.rgb = c;
         }`,
       );
   };

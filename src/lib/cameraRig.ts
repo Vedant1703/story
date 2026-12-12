@@ -6,7 +6,8 @@
 //   +y up, +x the car's left), so it stays right however the road is reshaped. The rig blends
 //   from chase to the framing by the stop weight (0..1).
 // - Portrait screens get a higher, wider framing; FOV 40-50° by aspect.
-// - Never below the car + 2 m (no ducking under the road on steep climbs), and smoothed with
+// - Never below the car + 2 m (no ducking under the road on steep climbs) nor within 1.5 m of the
+//   terrain beneath it (no clipping into the hillside), and smoothed with
 //   critically damped springs (none under reduced motion: the camera cuts, FR-T4).
 // `step` writes into one reused result: safe every frame.
 import { Vector3 } from "three";
@@ -32,6 +33,8 @@ const SWING_PER_CURVATURE = 120;
 const MAX_SWING = 6;
 /** The camera never sits lower than this above the car. */
 export const MIN_HEIGHT_ABOVE_CAR = 2;
+/** ...nor closer than this to the ground beneath it (no clipping into the terrain). */
+export const GROUND_CLEARANCE = 1.5;
 /** The smoothed camera and look target never trail their goals by more than this (m), so a
  *  fast glide (a keyboard jump moves the car ~600 m/s) cannot leave the car a dot far away. */
 export const MAX_LAG = 4;
@@ -106,6 +109,8 @@ export function createCameraRig() {
       aspect: number,
       dt: number,
       reducedMotion = false,
+      /** Terrain height at (x, z), when the terrain has loaded. */
+      groundAt?: (x: number, z: number) => number,
     ): CameraShot {
       flat.set(car.forward.x, 0, car.forward.z);
       if (flat.lengthSq() < 1e-8) flat.set(0, 0, 1);
@@ -133,7 +138,12 @@ export function createCameraRig() {
         target.set(tx + (target.x - tx) * w, ty + (target.y - ty) * w, tz + (target.z - tz) * w);
         look.set(lx + (look.x - lx) * w, ly + (look.y - ly) * w, lz + (look.z - lz) * w);
       }
-      target.y = Math.max(target.y, car.position.y + MIN_HEIGHT_ABOVE_CAR);
+      const floor = (x: number, z: number) =>
+        Math.max(
+          car.position.y + MIN_HEIGHT_ABOVE_CAR,
+          groundAt ? groundAt(x, z) + GROUND_CLEARANCE : -Infinity,
+        );
+      target.y = Math.max(target.y, floor(target.x, target.z));
 
       const goals = [target.x, target.y, target.z, look.x, look.y, look.z];
       const smooth = reducedMotion ? 0 : SMOOTH_TIME;
@@ -149,7 +159,7 @@ export function createCameraRig() {
       leash(springs, 3, goals);
       shot.position.set(springs[0]!.value, springs[1]!.value, springs[2]!.value);
       // Smoothing can lag below the car on a steep climb: hold the floor after smoothing too.
-      shot.position.y = Math.max(shot.position.y, car.position.y + MIN_HEIGHT_ABOVE_CAR);
+      shot.position.y = Math.max(shot.position.y, floor(shot.position.x, shot.position.z));
       shot.lookAt.set(springs[3]!.value, springs[4]!.value, springs[5]!.value);
       shot.fov = fovForAspect(aspect);
       return shot;

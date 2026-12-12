@@ -17,7 +17,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check": "pnpm typecheck && pnpm lint && pnpm test",
-    "budget": "node --experimental-strip-types --no-warnings=ExperimentalWarning scripts/check-bundle.ts"
+    "budget": "node --experimental-strip-types --no-warnings=ExperimentalWarning scripts/check-bundle.ts",
+    "gen:terrain": "velite build --strict --silent && node --experimental-strip-types --no-warnings=ExperimentalWarning scripts/gen-terrain.ts"
   },
   "dependencies": {
     "@react-three/drei": "10.7.9",

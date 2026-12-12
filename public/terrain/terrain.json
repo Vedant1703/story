@@ -1,0 +1,12 @@
+{
+  "size": 449,
+  "worldHalf": 600,
+  "heightRange": {
+    "min": -80,
+    "max": 700
+  },
+  "seed": 1703,
+  "routeHash": "f1b630bd",
+  "minY": -72.92,
+  "maxY": 671.11
+}

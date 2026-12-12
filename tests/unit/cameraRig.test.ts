@@ -5,6 +5,7 @@ import {
   CHASE,
   createCameraRig,
   fovForAspect,
+  GROUND_CLEARANCE,
   MAX_LAG,
   MIN_HEIGHT_ABOVE_CAR,
   portraitScale,
@@ -95,6 +96,20 @@ describe("safety and screens", () => {
     const low = { offset: [0, -10, -5] as const, lookAt: [0, 0, 0] as const };
     const shot = createCameraRig().step(car(), low, 1, WIDE, 1 / 60);
     expect(shot.position.y).toBe(50 + MIN_HEIGHT_ABOVE_CAR);
+  });
+
+  it("never clips into the terrain: stays above the ground beneath it (T2.11)", () => {
+    // A hillside rising to the car's left (+x when heading +z): 1 m up per metre.
+    const ground = (x: number) => 50 + (x - 10);
+    const framing = { offset: [8, 3, 2] as const, lookAt: [0, 1, 0] as const };
+    const rig = createCameraRig();
+    let shot = rig.step(car(), framing, 1, WIDE, 1 / 60, false, ground);
+    for (let i = 0; i < 120; i++) shot = rig.step(car(), framing, 1, WIDE, 1 / 60, false, ground);
+    expect(shot.position.y).toBeGreaterThanOrEqual(
+      ground(shot.position.x) + GROUND_CLEARANCE - 1e-9,
+    );
+    // Without terrain the same framing would sit inside the hill.
+    expect(50 + framing.offset[1]).toBeLessThan(ground(10 + framing.offset[0]));
   });
 
   it("stays above the car while lagging behind on a steep climb", () => {
