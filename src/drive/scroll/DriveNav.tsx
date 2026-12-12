@@ -2,7 +2,7 @@
 
 // Stop navigation without a mouse (NFR-A2) and the URL side of the drive (FR-D7, FR-D8):
 // - Arrow keys / Page Up-Down / Home / End drive to the previous, next, first or last stop.
-// - /drive#stop-05 opens at the dhaba; changing the hash drives there.
+// - /#stop-05 opens at the dhaba; changing the hash drives there.
 // - As the car parks, the hash follows with replaceState (no history spam), and the scroll
 //   position is kept in history.state, so Back from a project page returns to the same place.
 // No React state: listeners and a store subscription only.

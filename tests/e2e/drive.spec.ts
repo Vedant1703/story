@@ -1,4 +1,4 @@
-import { stops } from "#content";
+import { site, stops } from "#content";
 import { expect, test, type Page } from "@playwright/test";
 import { createDriveMap } from "@/src/lib/driveMap";
 
@@ -45,8 +45,8 @@ test.describe("drive preview: scroll parks the car at every stop", () => {
     );
     page.on("pageerror", (e) => errors.push(e.message));
 
-    await page.goto("/drive");
-    await expect(page).toHaveTitle(/drive preview/);
+    await page.goto("/");
+    await expect(page).toHaveTitle(site.title);
     await expectParkedAt(page, 0);
 
     // The scroll length comes from the stops: one viewport height each.
@@ -99,7 +99,7 @@ test.describe("drive preview with reduced motion", () => {
   test.use({ reducedMotion: "reduce" });
 
   test("the car jumps straight to each stop (no follow animation)", async ({ page }) => {
-    await page.goto("/drive");
+    await page.goto("/");
     await scrollToProgress(page, map.pForStop(6));
     await expectParkedAt(page, 6);
     // With smoothing off there is no in-between motion left to settle.

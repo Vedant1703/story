@@ -3,11 +3,7 @@
     "collect": {
       "startServerCommand": "pnpm start --port 3200",
       "startServerReadyPattern": "Ready",
-      "url": [
-        "http://localhost:3200/",
-        "http://localhost:3200/drive",
-        "http://localhost:3200/tokens"
-      ],
+      "url": ["http://localhost:3200/", "http://localhost:3200/tokens"],
       "numberOfRuns": 1
     },
     "assert": {

@@ -56,7 +56,7 @@ test.describe("stop overlays", () => {
     );
     page.on("pageerror", (e) => errors.push(e.message));
 
-    await page.goto("/drive");
+    await page.goto("/");
     const announcer = page.getByTestId("stop-announcer");
 
     for (let i = 0; i < stops.length; i++) {
@@ -84,7 +84,7 @@ test.describe("stop overlays", () => {
   test("by screen reader: all nine stops are in the accessibility tree, in road order", async ({
     page,
   }) => {
-    await page.goto("/drive");
+    await page.goto("/");
     // Without scrolling: the hidden panels are faded, never removed from the tree.
     const region = page.getByRole("region", { name: site.drive.stopsLabel });
     const headings = region.getByRole("heading");
@@ -109,7 +109,7 @@ test.describe("stop overlays", () => {
   test("by keyboard: tabbing to a later stop's link drives there and shows it", async ({
     page,
   }) => {
-    await page.goto("/drive");
+    await page.goto("/");
     await expectOnlyPanel(page, 0);
     const dhaba = stops.findIndex((s) => s.id === "dhaba");
     const link = panel(page, dhaba).getByRole("link").first();
@@ -123,7 +123,7 @@ test.describe("stop overlays", () => {
   test("by keyboard: focusing a half-faded panel's link finishes the drive to its stop", async ({
     page,
   }) => {
-    await page.goto("/drive");
+    await page.goto("/");
     const dhaba = stops.findIndex((s) => s.id === "dhaba");
     // Halfway into the dhaba's fade: its panel is pinned on screen at about half weight, so the
     // browser's own scroll-on-focus does nothing and only the fader's focus handler moves on.
@@ -142,7 +142,7 @@ test.describe("stop overlays", () => {
   });
 
   test("has no serious or critical axe violations (NFR-A7)", async ({ page }) => {
-    await page.goto("/drive");
+    await page.goto("/");
     await expectOnlyPanel(page, 0); // audit the page as visitors see it, with panels faded
     const results = await new AxeBuilder({ page }).analyze();
     const bad = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
@@ -154,7 +154,7 @@ test.describe("stop overlays with reduced motion", () => {
   test.use({ reducedMotion: "reduce" });
 
   test("panels fade without sliding", async ({ page }) => {
-    await page.goto("/drive");
+    await page.goto("/");
     await scrollToProgress(page, map.pForStop(3));
     await expectOnlyPanel(page, 3);
     for (const i of [0, 3, 5]) {

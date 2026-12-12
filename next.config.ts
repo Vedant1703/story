@@ -17,6 +17,11 @@ export default async function config(phase: string): Promise<NextConfig> {
 
   return {
     cacheComponents: true,
+    // The drive was previewed at /drive until milestone M2 moved it to the homepage. Old links
+    // keep working: the query (?tier, ?debug) carries over and the browser keeps the #stop-NN.
+    async redirects() {
+      return [{ source: "/drive", destination: "/", permanent: true }];
+    },
     partialPrefetching: true,
     turbopack: {
       rules: {

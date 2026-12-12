@@ -16,7 +16,7 @@ function threeRequests(page: Page) {
 
 test("?tier=lite draws the Lite backdrop and never downloads three.js", async ({ page }) => {
   const three = threeRequests(page);
-  await page.goto("/drive?tier=lite");
+  await page.goto("/?tier=lite");
   await expect(world(page)).toHaveAttribute("data-tier", "lite");
   await expect(page.getByTestId("lite-backdrop")).toBeVisible();
   await page.waitForLoadState("networkidle");
@@ -28,7 +28,7 @@ for (const tier of ["high", "medium", "low"] as const) {
   test(`?tier=${tier} mounts the 3D canvas at that tier`, async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
-    await page.goto(`/drive?tier=${tier}`);
+    await page.goto(`/?tier=${tier}`);
     await expect(world(page)).toHaveAttribute("data-tier", tier);
     await expect(page.locator("[data-testid=world-canvas] canvas")).toHaveCount(1, {
       timeout: 20_000,
@@ -45,7 +45,7 @@ test("a forced WebGL context loss falls back to Lite without a crash (NFR-C2)", 
 }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto("/drive?tier=high");
+  await page.goto("/?tier=high");
   const canvas = page.locator("[data-testid=world-canvas] canvas");
   await expect(canvas).toHaveCount(1, { timeout: 20_000 });
 
@@ -66,7 +66,7 @@ test("a forced WebGL context loss falls back to Lite without a crash (NFR-C2)", 
 });
 
 test("the tier stays put through a long drive (no false downgrades)", async ({ page }) => {
-  await page.goto("/drive?tier=high");
+  await page.goto("/?tier=high");
   await expect(page.locator("[data-testid=world-canvas] canvas")).toHaveCount(1, {
     timeout: 20_000,
   });
@@ -84,7 +84,7 @@ test("drives from dawn to night at High with the sky shader, without errors (T2.
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
-  await page.goto("/drive?tier=high");
+  await page.goto("/?tier=high");
   await expect(page.locator("[data-testid=world-canvas] canvas")).toHaveCount(1, {
     timeout: 20_000,
   });

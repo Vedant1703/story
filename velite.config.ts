@@ -41,9 +41,8 @@ const site = defineCollection({
     name: s.string().min(1),
     title: s.string().min(1),
     description: s.string().min(1).max(160, "description must be 160 characters or fewer (SEO)"),
-    status: s.string().min(1),
-    // /drive preview page (until the drive moves to / at M2)
-    drivePreview: s.object({ title: s.string().min(1), note: s.string().min(1) }).optional(),
+    // Optional "work in progress" banner over the drive while the site is being built
+    wipNote: s.string().min(1).optional(),
     // Stop panels: the region label and the live-region template (T1.5)
     drive: s.object({
       stopsLabel: s.string().min(1),

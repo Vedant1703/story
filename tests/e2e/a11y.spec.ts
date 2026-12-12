@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 
 // NFR-A7 / T0.8: zero serious or critical axe violations on every page. Add new routes here.
 // (The drive is also scanned with its panels faded in tests/e2e/overlays.spec.ts.)
-const ROUTES = ["/", "/drive", "/tokens"];
+const ROUTES = ["/", "/tokens"];
 
 for (const route of ROUTES) {
   test(`${route} has no serious or critical axe violations`, async ({ page }) => {

@@ -1,10 +1,27 @@
 import { site } from "#content";
+import { DriveReadout } from "@/src/drive/scroll/DriveReadout";
+import { DebugLoader } from "@/src/drive/debug/DebugLoader";
+import { DriveNav } from "@/src/drive/scroll/DriveNav";
+import { ScrollDriver } from "@/src/drive/scroll/ScrollDriver";
+import { StopOverlays } from "@/src/drive/stops/StopOverlays";
+import { DriveWorld } from "@/src/drive/world/DriveWorld";
 
+// The homepage is the drive (SRS 1.2, FR-D1). /drive redirects here (next.config.ts).
 export default function Home() {
   return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-2 p-8 text-center">
-      <h1 className="text-4xl font-semibold tracking-tight">{site.name}</h1>
-      <p className="text-lg">{site.status}</p>
+    <main className="relative">
+      {/* Ignition's title is the page's h1 (StopOverlays); this banner is just a note. */}
+      {site.wipNote && (
+        <aside className="fixed inset-x-3 top-3 z-10 mx-auto max-w-2xl rounded-md bg-paper/90 px-3 py-2 text-center text-small">
+          {site.wipNote}
+        </aside>
+      )}
+      <DriveWorld />
+      <ScrollDriver />
+      <StopOverlays />
+      <DriveNav />
+      <DebugLoader />
+      <DriveReadout />
     </main>
   );
 }

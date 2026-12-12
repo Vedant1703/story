@@ -17,7 +17,7 @@ const levaRequests = (page: Page) => {
 
 test("without ?debug there is no panel, no leva code and no visible readout", async ({ page }) => {
   const leva = levaRequests(page);
-  await page.goto("/drive");
+  await page.goto("/");
   await expect(page.locator('[data-stop-panel="ignition"]')).toBeVisible();
   await page.waitForLoadState("networkidle");
   await expect(page.getByText(PANEL_TITLE)).toHaveCount(0);
@@ -26,13 +26,13 @@ test("without ?debug there is no panel, no leva code and no visible readout", as
 });
 
 test("?debug=0 keeps it off", async ({ page }) => {
-  await page.goto("/drive?debug=0");
+  await page.goto("/?debug=0");
   await page.waitForLoadState("networkidle");
   await expect(page.getByText(PANEL_TITLE)).toHaveCount(0);
 });
 
 test("?debug shows live drive values and the readout", async ({ page }) => {
-  await page.goto("/drive?debug");
+  await page.goto("/?debug");
   await expect(page.getByText(PANEL_TITLE)).toBeVisible({ timeout: 15_000 });
   await expect(page.getByTestId("drive-readout")).toBeVisible();
   for (const label of ["p", "t", "stop", "velocity", "fps", "tier", "follow (s)", "stop ease"]) {
@@ -44,7 +44,7 @@ test("?debug shows live drive values and the readout", async ({ page }) => {
 test("the follow knob changes the drive live: at 0 the car keeps up with the scroll", async ({
   page,
 }) => {
-  await page.goto("/drive?debug");
+  await page.goto("/?debug");
   await expect(page.getByText(PANEL_TITLE)).toBeVisible({ timeout: 15_000 });
   // Leva labels its inputs (label for="Feel.followSmoothTime").
   const input = page.getByLabel("follow (s)", { exact: true });

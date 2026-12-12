@@ -1,6 +1,6 @@
 // The four lighting keyframes (FR-D5, SRS 4.7). Sky and ground colours come from the scene
 // palettes (docs/CONCEPT.md §6); sun angles, intensities and fog are first guesses FOR VEDANT TO
-// JUDGE (CLAUDE.md rule 11): scrub the drive in /drive?debug and adjust here.
+// JUDGE (CLAUDE.md rule 11): scrub the drive in /?debug and adjust here.
 import { stops } from "#content";
 import { SCENE_PALETTES, type TimeOfDay } from "@/src/lib/designTokens";
 import { createTimeOfDay, keyframeTimes, type LightingKey } from "@/src/lib/timeOfDay";

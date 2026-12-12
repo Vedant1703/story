@@ -3,7 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { createDriveMap } from "@/src/lib/driveMap";
 
 // T1.6 "Done when": /#stop-05 opens the dhaba; the back button restores the drive position.
-// (The drive lives at /drive until milestone M2 moves it to /.)
+// /drive now redirects here: see the redirect test below.
 const map = createDriveMap(stops);
 const index = (id: string) => stops.findIndex((s) => s.id === id);
 
@@ -28,14 +28,22 @@ async function expectParkedAt(page: Page, i: number) {
 }
 
 test.describe("deep links", () => {
-  test("/drive#stop-05 opens at the dhaba", async ({ page }) => {
-    await page.goto("/drive#stop-05");
+  test("/#stop-05 opens at the dhaba", async ({ page }) => {
+    await page.goto("/#stop-05");
     await expectParkedAt(page, index("dhaba"));
     await expect(page.locator('[data-stop-panel="dhaba"]')).toBeInViewport();
   });
 
+  test("old /drive links redirect to the homepage, keeping the query and stop", async ({
+    page,
+  }) => {
+    await page.goto("/drive?tier=lite#stop-05");
+    await expect(page).toHaveURL(/\/\?tier=lite#stop-05$/);
+    await expectParkedAt(page, index("dhaba"));
+  });
+
   test("changing the hash drives to that stop", async ({ page }) => {
-    await page.goto("/drive");
+    await page.goto("/");
     await expectParkedAt(page, 0);
     await page.evaluate(() => (window.location.hash = "#stop-02"));
     await expectParkedAt(page, 2);
@@ -44,22 +52,22 @@ test.describe("deep links", () => {
   test("the URL follows the car with replaceState, without adding history entries", async ({
     page,
   }) => {
-    await page.goto("/drive");
+    await page.goto("/");
     await expectParkedAt(page, 0);
     const before = await page.evaluate(() => history.length);
     for (let i = 0; i < 3; i++) await page.keyboard.press("ArrowDown");
     await expectParkedAt(page, 3);
-    await expect(page).toHaveURL(/\/drive#stop-03$/);
+    await expect(page).toHaveURL(/\/#stop-03$/);
     await page.keyboard.press("Home");
     await expectParkedAt(page, 0);
-    await expect(page).toHaveURL(/\/drive$/);
+    await expect(page).toHaveURL(/\/$/);
     expect(await page.evaluate(() => history.length)).toBe(before);
   });
 });
 
 test.describe("keyboard stop navigation", () => {
   test("arrows, Page keys, Home and End move stop by stop", async ({ page }) => {
-    await page.goto("/drive");
+    await page.goto("/");
     await expectParkedAt(page, 0);
     await page.keyboard.press("ArrowDown");
     await expectParkedAt(page, 1);
@@ -76,14 +84,14 @@ test.describe("keyboard stop navigation", () => {
   });
 
   test("quick repeated presses queue up: three presses drive three stops", async ({ page }) => {
-    await page.goto("/drive");
+    await page.goto("/");
     await expectParkedAt(page, 0);
     for (let i = 0; i < 3; i++) await page.keyboard.press("ArrowDown");
     await expectParkedAt(page, 3);
   });
 
   test("focus moves with the car, so Tab continues from the new stop", async ({ page }) => {
-    await page.goto("/drive");
+    await page.goto("/");
     await expectParkedAt(page, 0);
     await page.keyboard.press("End");
     await expectParkedAt(page, stops.length - 1);
@@ -94,7 +102,7 @@ test.describe("keyboard stop navigation", () => {
   });
 
   test("from between two stops, next and previous go to the neighbours", async ({ page }) => {
-    await page.goto("/drive");
+    await page.goto("/");
     const [, leave] = map.parkZone(4);
     const [arrive] = map.parkZone(5);
     await page.evaluate(
@@ -111,18 +119,18 @@ test.describe("keyboard stop navigation", () => {
 
 test.describe("restoring the drive position", () => {
   test("Back from another page returns to the same stop", async ({ page }) => {
-    await page.goto("/drive");
+    await page.goto("/");
     await expectParkedAt(page, 0);
     for (let i = 0; i < 3; i++) await page.keyboard.press("ArrowDown");
     await expectParkedAt(page, 3);
-    await page.goto("/");
+    await page.goto("/tokens");
     await page.goBack();
-    await expect(page).toHaveURL(/\/drive#stop-03$/);
+    await expect(page).toHaveURL(/\/#stop-03$/);
     await expectParkedAt(page, 3);
   });
 
   test("a reload between stops comes back to the same scroll position", async ({ page }) => {
-    await page.goto("/drive");
+    await page.goto("/");
     const [, leave] = map.parkZone(2);
     const [arrive] = map.parkZone(3);
     const midway = (leave + arrive) / 2;
@@ -144,7 +152,7 @@ test.describe("keyboard navigation with reduced motion", () => {
   test.use({ reducedMotion: "reduce" });
 
   test("jumps straight to the next stop", async ({ page }) => {
-    await page.goto("/drive");
+    await page.goto("/");
     await expectParkedAt(page, 0);
     await page.keyboard.press("ArrowDown");
     await expectParkedAt(page, 1);

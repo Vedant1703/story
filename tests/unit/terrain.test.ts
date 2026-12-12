@@ -15,6 +15,7 @@ import {
   roadPoints,
   routeHash,
   type Heightfield,
+  WORLD_HALF,
 } from "@/src/lib/terrain";
 import { TIER_SETTINGS } from "@/src/lib/tier";
 
@@ -79,6 +80,31 @@ describe("the shipped heightmap", () => {
       const h = meshHeightAt(field.heights, meta.size - 1, p.x, p.z);
       expect(Math.abs(h - (p.y - CARVE_DEPTH))).toBeLessThan(0.5);
     }
+  });
+});
+
+describe("flattenUnderRoad", () => {
+  it("carves exactly the vertices whose nearest road point is within the band", () => {
+    // The fast per-segment stamping must match asking the road index at every vertex.
+    const segments = 128;
+    const n = segments + 1;
+    const cell = (2 * WORLD_HALF) / segments;
+    const band = ROAD_HALF_WIDTH + cell * 1.5;
+    const depth = CARVE_DEPTH + cell * 0.05;
+    const index = createRoadIndex(roadPoints(road, 2));
+    const before = meshHeights(field, segments);
+    const after = flattenUnderRoad(before.slice(), segments, index, ROAD_HALF_WIDTH);
+    let carved = 0;
+    for (let j = 0; j < n; j++) {
+      for (let i = 0; i < n; i++) {
+        const hit = index.nearest(-WORLD_HALF + i * cell, -WORLD_HALF + j * cell, band);
+        const k = j * n + i;
+        const expected = hit.distance <= band ? hit.y - depth : before[k]!;
+        if (hit.distance <= band) carved++;
+        expect(after[k]).toBeCloseTo(expected, 4);
+      }
+    }
+    expect(carved).toBeGreaterThan(1000);
   });
 });
 
