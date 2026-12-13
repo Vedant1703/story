@@ -6,6 +6,7 @@
 // is at that stop; OverlayFader fades it by stop weight. Without JavaScript the panels simply
 // stay visible and scroll past in order.
 import { site, stops } from "#content";
+import { Card } from "@/src/components/Card";
 import { fillTemplate, overlayBoxes, placeFromKicker } from "@/src/lib/overlay";
 import { stopAnchorId } from "@/src/lib/stopNav";
 import { driveMap, SCROLL_VH_PER_STOP } from "../scroll/driveConfig";
@@ -32,7 +33,6 @@ export function StopOverlays() {
       {stops.map((stop, i) => {
         const box = boxes[i]!;
         const headingId = `${stopAnchorId(i)}-title`;
-        const Heading = i === 0 ? "h1" : "h2";
         return (
           <article
             key={stop.id}
@@ -43,16 +43,14 @@ export function StopOverlays() {
             style={{ top: `${box.top}vh`, height: `${box.height}vh` }}
           >
             <div className="sticky top-0 flex h-screen items-end justify-center px-3 pb-28 sm:justify-start sm:px-8 sm:pb-8">
-              <div
+              <Card
                 data-stop-panel={stop.id}
-                className="pointer-events-auto w-full max-w-md rounded-lg bg-paper p-5 text-ink shadow-lg will-change-[opacity,transform]"
+                className="pointer-events-auto w-full max-w-md will-change-[opacity,transform]"
+                kicker={stop.kicker}
+                title={stop.title}
+                headingLevel={i === 0 ? 1 : 2}
+                headingId={headingId}
               >
-                <p className="font-hud text-kicker font-semibold tracking-wide text-ink-soft">
-                  {stop.kicker}
-                </p>
-                <Heading id={headingId} className="mt-1 text-h2 font-semibold">
-                  {stop.title}
-                </Heading>
                 <p className="mt-3 text-body">{stop.body}</p>
                 {stop.links && stop.links.length > 0 && (
                   <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2">
@@ -68,7 +66,7 @@ export function StopOverlays() {
                     ))}
                   </ul>
                 )}
-              </div>
+              </Card>
             </div>
           </article>
         );

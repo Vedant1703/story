@@ -77,6 +77,7 @@ describe("contrast (NFR-A4)", () => {
     expect(contrastRatio(c["ink-soft"], c.paper)).toBeGreaterThanOrEqual(AA_TEXT);
     expect(contrastRatio(c.paper, c.asphalt)).toBeGreaterThanOrEqual(AA_TEXT);
     expect(contrastRatio(c["sign-text"], c.sign)).toBeGreaterThanOrEqual(AA_TEXT);
+    expect(contrastRatio(c.error, c.paper)).toBeGreaterThanOrEqual(AA_TEXT);
     expect(contrastRatio(c.ink, c.milestone)).toBeGreaterThanOrEqual(AA_TEXT);
   });
 

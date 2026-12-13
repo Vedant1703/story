@@ -12,6 +12,8 @@ export const UI_COLORS = {
   asphalt: "#3A3A3C",
   sign: "#1E5B3A",
   "sign-text": "#FFFFFF",
+  /** Form errors (T0.5): 6.1:1 on paper. */
+  error: "#B3261E",
 } as const;
 export type UiColor = keyof typeof UI_COLORS;
 

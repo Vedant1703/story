@@ -9,3 +9,43 @@ wipNote: "Work in progress: a placeholder car in an early world. Scroll or use t
 drive:
   stopsLabel: The drive, stop by stop
   announceStop: "Stop {position} of {total}: {place}, {title}"
+# Contact details used by the footer and the postcard's failure message (docs/CONTENT-SOURCES.md).
+contact:
+  email: vedantkulkarni1703@gmail.com
+  github: https://github.com/Vedant1703
+# Skip links (NFR-A3): the first focusable element on the drive goes to the 2-minute version; on
+# other pages it jumps past the header.
+skipDrive: { label: Skip the drive, href: /highway }
+skipToContent: Skip to content
+# Shared header on secondary pages (FR-G6). The logo text is `name` and links home.
+nav:
+  label: Main
+  items:
+    - { label: Work, href: "/highway#work" }
+    - { label: Roll, href: /roll }
+    - { label: Highway, href: /highway }
+    - { label: Contact, href: "/#stop-08" }
+footer:
+  label: Site footer
+  note: "© 2026 Vedant Kulkarni"
+  backToRoad: { label: Back to the road, href: / }
+  links:
+    - { label: GitHub, href: "https://github.com/Vedant1703" }
+    - { label: Email, href: "mailto:vedantkulkarni1703@gmail.com" }
+# The postcard contact form (FR-K1, FR-K3). Sending is wired up in T6.6; until then a send fails
+# and shows `failed` (which names the email address, so nobody is stuck).
+postcard:
+  heading: Wish you were here
+  intro: Write me a postcard. I read every one.
+  name: Your name
+  email: Your email
+  message: Message
+  to: To
+  send: Send the postcard
+  sending: Sending…
+  sent: Sent. Thanks for writing!
+  failed: "The postcard didn't go through. Try again, or write to {email}."
+  errors:
+    name: Tell me your name.
+    email: That email doesn't look right.
+    message: "Write a message (up to {max} characters)."

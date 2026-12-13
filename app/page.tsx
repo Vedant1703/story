@@ -1,4 +1,5 @@
 import { site } from "#content";
+import { SkipLink } from "@/src/components/SkipLink";
 import { DriveReadout } from "@/src/drive/scroll/DriveReadout";
 import { DebugLoader } from "@/src/drive/debug/DebugLoader";
 import { DriveNav } from "@/src/drive/scroll/DriveNav";
@@ -10,6 +11,8 @@ import { DriveWorld } from "@/src/drive/world/DriveWorld";
 export default function Home() {
   return (
     <main className="relative">
+      {/* NFR-A3: the first focusable element skips to the 2-minute version. */}
+      <SkipLink href={site.skipDrive.href}>{site.skipDrive.label}</SkipLink>
       {/* Ignition's title is the page's h1 (StopOverlays); this banner is just a note. */}
       {site.wipNote && (
         <aside className="fixed inset-x-3 top-3 z-10 mx-auto max-w-2xl rounded-md bg-paper/90 px-3 py-2 text-center text-small">

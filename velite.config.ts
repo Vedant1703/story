@@ -43,6 +43,35 @@ const site = defineCollection({
     description: s.string().min(1).max(160, "description must be 160 characters or fewer (SEO)"),
     // Optional "work in progress" banner over the drive while the site is being built
     wipNote: s.string().min(1).optional(),
+    contact: s.object({ email: s.string().email(), github: s.string().url() }),
+    skipDrive: link,
+    skipToContent: s.string().min(1),
+    // Shared header and footer on secondary pages (FR-G6, T0.5)
+    nav: s.object({ label: s.string().min(1), items: s.array(link).min(1) }),
+    footer: s.object({
+      label: s.string().min(1),
+      note: s.string().min(1),
+      backToRoad: link,
+      links: s.array(link),
+    }),
+    // Postcard contact form copy (FR-K1, FR-K3). {email} and {max} are filled in.
+    postcard: s.object({
+      heading: s.string().min(1),
+      intro: s.string().min(1),
+      name: s.string().min(1),
+      email: s.string().min(1),
+      message: s.string().min(1),
+      to: s.string().min(1),
+      send: s.string().min(1),
+      sending: s.string().min(1),
+      sent: s.string().min(1),
+      failed: s.string().includes("{email}", { message: "postcard.failed must name {email}" }),
+      errors: s.object({
+        name: s.string().min(1),
+        email: s.string().min(1),
+        message: s.string().min(1),
+      }),
+    }),
     // Stop panels: the region label and the live-region template (T1.5)
     drive: s.object({
       stopsLabel: s.string().min(1),

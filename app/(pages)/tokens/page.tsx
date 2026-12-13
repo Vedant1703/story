@@ -1,4 +1,8 @@
 import type { Metadata } from "next";
+import { stops } from "#content";
+import { Button } from "@/src/components/Button";
+import { Card } from "@/src/components/Card";
+import { Postcard } from "@/src/components/Postcard";
 import { AA_LARGE_OR_UI, AA_TEXT, contrastRatio } from "@/src/lib/contrast";
 import {
   SCENE_PALETTES,
@@ -8,8 +12,8 @@ import {
   type UiColor,
 } from "@/src/lib/designTokens";
 
-// T0.3: a reference page for the design tokens (every colour and type size), for building and
-// reviewing. Not linked from the site and not indexed.
+// T0.3: a reference page for the design tokens (every colour and type size) and, since T0.5, the
+// shared components, for building and reviewing. Not linked from the site and not indexed.
 export const metadata: Metadata = {
   title: "Switchbacks — design tokens",
   robots: { index: false, follow: false },
@@ -46,11 +50,16 @@ const PAIRS: { fg: UiColor; bg: UiColor; use: string; min: number }[] = [
   { fg: "sign-text", bg: "sign", use: "Road signs", min: AA_TEXT },
   { fg: "milestone", bg: "asphalt", use: "Highlights on the dashboard", min: AA_LARGE_OR_UI },
   { fg: "ink", bg: "milestone", use: "Text on stone tops", min: AA_TEXT },
+  { fg: "error", bg: "paper", use: "Form errors", min: AA_TEXT },
 ];
 
 export default function TokensPage() {
   return (
-    <main className="mx-auto w-full max-w-5xl bg-paper px-5 py-10 text-ink">
+    <main
+      id="main"
+      tabIndex={-1}
+      className="mx-auto w-full max-w-5xl bg-paper px-5 py-10 text-ink outline-none"
+    >
       <h1 className="text-h1 font-bold">Design tokens</h1>
       <p className="mt-2 text-body text-ink-soft">
         docs/CONCEPT.md §6, from src/lib/designTokens.ts and src/styles/tokens.css.
@@ -155,6 +164,39 @@ export default function TokensPage() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section aria-labelledby="components" className="mt-12" data-testid="components">
+        <h2 id="components" className="text-h2 font-semibold">
+          Components
+        </h2>
+        <p className="mt-2 text-body text-ink-soft">
+          src/components: the header and footer frame this page; buttons, a card and the postcard
+          follow.
+        </p>
+
+        <h3 className="mt-8 text-h3 font-semibold">Buttons</h3>
+        <div className="mt-3 flex flex-wrap gap-3">
+          <Button>Primary button</Button>
+          <Button variant="secondary">Secondary button</Button>
+          <Button href="/">Link as a button</Button>
+          <Button disabled>Disabled</Button>
+        </div>
+
+        <h3 className="mt-8 text-h3 font-semibold">Card</h3>
+        <Card
+          className="mt-3 max-w-md"
+          kicker={stops[2]!.kicker}
+          title={stops[2]!.title}
+          headingLevel={4}
+        >
+          <p className="mt-3 text-body">{stops[2]!.body}</p>
+        </Card>
+
+        <h3 className="mt-8 text-h3 font-semibold">Postcard</h3>
+        <div className="mt-3">
+          <Postcard headingLevel={4} />
+        </div>
       </section>
     </main>
   );

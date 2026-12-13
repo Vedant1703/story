@@ -11,6 +11,7 @@
   --color-asphalt: #3a3a3c;
   --color-sign: #1e5b3a;
   --color-sign-text: #ffffff;
+  --color-error: #b3261e; /* form errors */
 
   /* Fonts: next/font variables set on <html> in app/layout.tsx (src/styles/fonts.ts) */
   --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
