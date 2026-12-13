@@ -21,6 +21,9 @@ export function HeaderNav({ label, items }: { label: string; items: readonly Nav
             <li key={item.href}>
               <Link
                 href={item.href}
+                // TODO(T0.6, T6.3): drop this once /highway and /roll exist. Prefetching a page
+                // that is not built yet logs a 404 in the console (Lighthouse best practices).
+                prefetch={false}
                 aria-current={current ? "page" : undefined}
                 className="flex min-h-11 items-center rounded-sm px-3 font-semibold underline-offset-8 hover:underline aria-[current=page]:underline aria-[current=page]:decoration-milestone aria-[current=page]:decoration-4"
               >

@@ -14,6 +14,15 @@ test("the drive's first Tab stop is 'Skip the drive' (NFR-A3)", async ({ page })
 });
 
 test.describe("secondary pages: skip link, header and footer", () => {
+  test("load without console errors (no 404s from prefetched links)", async ({ page }) => {
+    const errors: string[] = [];
+    page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.goto("/tokens");
+    await page.waitForLoadState("networkidle");
+    expect(errors).toEqual([]);
+  });
+
   test("Tab goes skip link, logo, then every nav item; the skip link jumps to the content", async ({
     page,
   }) => {
