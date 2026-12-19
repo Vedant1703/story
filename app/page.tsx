@@ -1,4 +1,6 @@
+import type { Metadata } from "next";
 import { site } from "#content";
+import { pageMetadata } from "@/src/lib/siteMetadata";
 import { SkipLink } from "@/src/components/SkipLink";
 import { DriveReadout } from "@/src/drive/scroll/DriveReadout";
 import { DebugLoader } from "@/src/drive/debug/DebugLoader";
@@ -6,6 +8,12 @@ import { DriveNav } from "@/src/drive/scroll/DriveNav";
 import { ScrollDriver } from "@/src/drive/scroll/ScrollDriver";
 import { StopOverlays } from "@/src/drive/stops/StopOverlays";
 import { DriveWorld } from "@/src/drive/world/DriveWorld";
+
+export const metadata: Metadata = pageMetadata({
+  title: site.title,
+  description: site.description,
+  path: "/",
+});
 
 // The homepage is the drive (SRS 1.2, FR-D1). /drive redirects here (next.config.ts).
 export default function Home() {

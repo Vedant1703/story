@@ -2,6 +2,14 @@
 name: Switchbacks
 title: Switchbacks — under construction
 description: "Vedant Kulkarni's portfolio: a scroll-driven drive up a Himalayan road. Being built."
+# The production address: canonical URLs, the sitemap and structured data are built from it.
+# Change it when the site moves to its own domain.
+url: https://story-sigma-seven.vercel.app
+# Structured data about Vedant (JSON-LD Person, T0.7). Facts from docs/CONTENT-SOURCES.md.
+person:
+  name: Vedant Kulkarni
+  jobTitle: Frontend and systems engineer
+  alumniOf: Indian Institute of Information Technology, Lucknow
 wipNote: "Work in progress: a placeholder car in an early world. Scroll or use the arrow keys to drive; the car parks at each of the nine stops."
 # The drive's stop panels (T1.5). announceStop is read out by screen readers when the car parks
 # at a stop; {position} counts from 1, {total} is the number of stops, {place} comes from the

@@ -41,6 +41,15 @@ const site = defineCollection({
     name: s.string().min(1),
     title: s.string().min(1),
     description: s.string().min(1).max(160, "description must be 160 characters or fewer (SEO)"),
+    url: s
+      .string()
+      .url()
+      .regex(/^https:\/\/[^/]+$/, "url must be https://host with no path or trailing slash"),
+    person: s.object({
+      name: s.string().min(1),
+      jobTitle: s.string().min(1),
+      alumniOf: s.string().min(1),
+    }),
     // Optional "work in progress" banner over the drive while the site is being built
     wipNote: s.string().min(1).optional(),
     contact: s.object({ email: s.string().email(), github: s.string().url() }),

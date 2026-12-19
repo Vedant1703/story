@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import { highway, projects } from "#content";
 import { Button } from "@/src/components/Button";
+import { pageMetadata } from "@/src/lib/siteMetadata";
 import { formatPeriod } from "@/src/lib/formatPeriod";
 
 // /highway (FR-G1, T0.6): the recruiter view. Static HTML, no WebGL, no client code of its own:
 // summary, top projects, achievements, leadership, skills, education and contact, readable in
 // under two minutes and printable on two pages (print: variants trim it for paper).
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: highway.title,
   description: highway.description,
-};
+  path: "/highway",
+});
 
 const SECTION = "mt-10 print:mt-4 print:break-inside-avoid-page";
 const H2 = "text-h2 font-semibold print:text-[13pt]";
