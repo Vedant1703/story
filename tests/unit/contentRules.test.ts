@@ -11,6 +11,16 @@ const validSet = (): ContentSet => ({
 });
 
 describe("checkContent", () => {
+  it("rejects a /highway project with no project file", () => {
+    const c = {
+      ...validSet(),
+      highway: { work: { projects: [{ slug: "sentinel" }, { slug: "nope" }] } },
+    };
+    expect(checkContent(c)).toEqual([
+      'highway.yaml › work: project "nope" has no matching content/projects/nope.mdx',
+    ]);
+  });
+
   it("accepts valid content", () => {
     expect(checkContent(validSet())).toEqual([]);
   });

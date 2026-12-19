@@ -6,7 +6,7 @@ import { Button } from "./Button";
 export function Footer() {
   const { footer } = site;
   return (
-    <footer aria-label={footer.label} className="mt-auto bg-asphalt text-paper">
+    <footer aria-label={footer.label} className="mt-auto bg-asphalt text-paper print:hidden">
       <div className="mx-auto flex max-w-5xl flex-col gap-4 px-4 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8">
         <Button href={footer.backToRoad.href} variant="secondary" className="self-start">
           {footer.backToRoad.label}

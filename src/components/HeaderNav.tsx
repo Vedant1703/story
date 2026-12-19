@@ -21,7 +21,7 @@ export function HeaderNav({ label, items }: { label: string; items: readonly Nav
             <li key={item.href}>
               <Link
                 href={item.href}
-                // TODO(T0.6, T6.3): drop this once /highway and /roll exist. Prefetching a page
+                // TODO(T6.3): drop this once /roll exists. Prefetching a page
                 // that is not built yet logs a 404 in the console (Lighthouse best practices).
                 prefetch={false}
                 aria-current={current ? "page" : undefined}

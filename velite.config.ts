@@ -80,6 +80,37 @@ const site = defineCollection({
   }),
 });
 
+const headed = <T extends Parameters<typeof s.object>[0]>(shape: T) =>
+  s.object({ heading: s.string().min(1), ...shape });
+
+const highway = defineCollection({
+  name: "Highway",
+  pattern: "highway.yaml",
+  single: true,
+  schema: s.object({
+    title: s.string().min(1),
+    description: s.string().min(1).max(160, "description must be 160 characters or fewer (SEO)"),
+    kicker: s.string().min(1),
+    name: s.string().min(1),
+    role: s.string().min(1),
+    summary: s.string().min(1).max(400, "summary must be 400 characters or fewer"),
+    contact: headed({ links: s.array(link).min(1), resume: link.optional() }),
+    work: headed({
+      projects: s
+        .array(s.object({ slug: s.string().min(1), points: s.array(s.string().min(1)).max(3) }))
+        .min(1)
+        .max(4, "the highway shows the top 4 projects (FR-G1)"),
+    }),
+    achievements: headed({ items: s.array(s.string().min(1)).min(1) }),
+    leadership: headed({ items: s.array(s.string().min(1)) }),
+    skills: headed({
+      groups: s.array(s.object({ label: s.string().min(1), items: s.array(s.string().min(1)) })),
+    }),
+    education: headed({ items: s.array(s.string().min(1)).min(1) }),
+    driveLink: link,
+  }),
+});
+
 const route = defineCollection({
   name: "Route",
   pattern: "route.yaml",
@@ -181,7 +212,7 @@ const projects = defineCollection({
     .transform(({ path, ...rest }) => ({ slug: path.replace(/^projects\//, ""), ...rest })),
 });
 
-export const collections = { site, route, stops, stones, signs, photos, projects };
+export const collections = { site, highway, route, stops, stones, signs, photos, projects };
 
 export function createContentConfig(root: string, output: string) {
   return defineConfig({

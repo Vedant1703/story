@@ -1,0 +1,66 @@
+# /highway: the recruiter view (FR-G1, T0.6). Everything a recruiter needs in under two minutes,
+# with no 3D. Facts only from docs/CONTENT-SOURCES.md.
+# Resume: put the PDF at public/resume.pdf and add `resume: { label: Download my resume (PDF), href: /resume.pdf }`
+# under `contact`. Until then the page has no resume link.
+title: Vedant Kulkarni — résumé, the 2-minute version
+description: "Vedant Kulkarni: frontend and systems engineer, CS and Business at IIIT Lucknow. Projects, achievements, skills and contact."
+kicker: The highway · 2-minute version
+name: Vedant Kulkarni
+role: Frontend and systems engineer
+summary: "B.Tech in Computer Science and Business at IIIT Lucknow (2024–2028). I build fast, accessible web apps and the backend systems behind them, in TypeScript and Go. LeetCode Knight (top 6.04%), two hackathon wins, and I teach MERN to 180+ students."
+contact:
+  heading: Contact
+  links:
+    - { label: vedantkulkarni1703@gmail.com, href: "mailto:vedantkulkarni1703@gmail.com" }
+    - { label: github.com/Vedant1703, href: "https://github.com/Vedant1703" }
+work:
+  heading: Selected work
+  # Projects from content/projects; title, date, summary and stack come from there.
+  projects:
+    - slug: cashpilot
+      points:
+        - "Integer minor-unit money maths, idempotency keys with row-level locking, fail-closed reconciliation and an append-only audit trail."
+        - "20-endpoint REST API (OpenAPI 3.1); Gemini-assisted drafting with a deterministic, Zod-validated fallback."
+        - "Dashboards and a collections Kanban down to 360 px, built with Radix UI and checked against WCAG."
+    - slug: sentinel
+      points:
+        - "Token bucket and sliding window: local bursts, global limits in Redis."
+        - "Longest-prefix HTTP middleware and a path-labelled Prometheus exporter with 1 ms precision."
+    - slug: compass
+      points:
+        - "Auth, GitHub proxy, AI, core and notification services; scores accessibility, maintainer responsiveness, docs quality and stack fit."
+        - "Provider-agnostic LLM layer (Groq Mixtral, Gemini fallback). Led development at a college FOSS event with 10+ contributors."
+    - slug: bawarchi
+      points:
+        - "Forecast = 0.7 × XGBoost + 0.3 × historical average, with confidence buffers; the README reports 97.88% cross-validated R² and under 350 ms inference."
+achievements:
+  heading: Achievements
+  items:
+    - "Winner, DevMatrix (open-domain hackathon) with CampusEx, a real-time social stock market"
+    - "Winner, Reckon 7.0 (GenAI hackathon): an AI-powered investment intelligence platform"
+    - "Flipkart GRiD semifinalist"
+    - "LeetCode Knight, top 6.04% globally, peak rating 1858"
+    - "Codeforces Specialist, peak rating 1417"
+leadership:
+  heading: Leadership
+  items:
+    - "Senior Member, Web Wing, Axios technical club (2025–): teach MERN to 180+ students, 5 classes a month; led the AI-Assisted Frontend API Sprint"
+    - "Senior Member, Seraphim social awareness club (2024–): organised 5 events and resource drives with local NGOs"
+skills:
+  heading: Skills
+  groups:
+    - { label: Languages, items: [TypeScript, JavaScript, Go, C++, Python] }
+    - {
+        label: Frontend,
+        items: [React, Next.js, Tailwind CSS, HTML5, CSS3, Accessibility (WCAG), Responsive design],
+      }
+    - {
+        label: Backend,
+        items: [Node.js, Express, REST, WebSockets, JWT, Redis, PostgreSQL, MongoDB, Prisma],
+      }
+    - { label: Tools, items: [Vitest, Playwright, OpenAPI, Git, Docker, Vercel, Render] }
+education:
+  heading: Education
+  items:
+    - "B.Tech, Computer Science and Business, IIIT Lucknow, Aug 2024 – May 2028 · CGPA 8.62/10"
+driveLink: { label: Or take the scenic route, href: / }

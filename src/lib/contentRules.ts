@@ -45,6 +45,8 @@ export interface ContentSet {
   signs: WithId[];
   photos: PhotoLike[];
   projects: ProjectLike[];
+  /** /highway's project list (optional so older fixtures stay valid). */
+  highway?: { work: { projects: { slug: string }[] } };
 }
 
 /** Returns human-readable problems; an empty array means the content is valid. */
@@ -155,6 +157,13 @@ export function checkContent(c: ContentSet): string[] {
     if (stop.projectSlug && !slugs.has(stop.projectSlug)) {
       problems.push(
         `stops.yaml › ${stop.id}: projectSlug "${stop.projectSlug}" has no matching content/projects/${stop.projectSlug}.mdx`,
+      );
+    }
+  }
+  for (const { slug } of c.highway?.work.projects ?? []) {
+    if (!slugs.has(slug)) {
+      problems.push(
+        `highway.yaml › work: project "${slug}" has no matching content/projects/${slug}.mdx`,
       );
     }
   }

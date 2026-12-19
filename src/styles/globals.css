@@ -24,3 +24,13 @@
     box-shadow: 0 0 0 2px var(--color-ink);
   }
 }
+
+/* Printing (the /highway résumé, T0.6): white paper, sensible margins, no focus rings. */
+@media print {
+  @page {
+    margin: 14mm 16mm;
+  }
+  html {
+    background: #fff;
+  }
+}

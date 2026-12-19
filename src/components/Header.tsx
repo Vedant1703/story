@@ -6,7 +6,7 @@ import { HeaderNav } from "./HeaderNav";
 
 export function Header() {
   return (
-    <header className="border-b border-ink/10 bg-paper">
+    <header className="border-b border-ink/10 bg-paper print:hidden">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3 sm:px-8">
         <Link
           href="/"
